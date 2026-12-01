@@ -1,49 +1,1309 @@
-<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07071a"><meta name="description" content="Komunitní mapa spolujízd a srazů fanoušků na Fantastic Future Summit 16. 12. 2026 ve Forum Karlín. Nabídni místo v autě, najdi odvoz, potkej se předem."><meta 
-property="og:title" content="Na Fantastic Future nejezdi sám 🚗"><meta property="og:description" content="Komunitní mapa spolujízd a srazů fanoušků na Fantastic Future Summit. Nabídni místo v autě nebo najdi odvoz."><meta property="og:image" content="https://savelijakub.github.io/spolujizda/img/jarmil.webp"><meta property="og:type" content="website"><title>Cesta do budoucnosti · spolujízdy na Fantastic Future Summit</title><link rel="preconnect" href="https://fonts.googleapis.com"><link 
-href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gPink" x1="0" x2="1"><stop offset="0" stop-color="#ff3df0"/><stop offset="1" stop-color="#8a5bff"/></linearGradient></defs></svg><div class="wrap"><header class="top"><div class="brand">
-<div class="dot">🚀</div>Cesta do budoucnosti</div><div class="count"><span id="daysVerb">do summitu zbývá</span><b id="days">–</b><span id="daysWord">dní</span></div><button class="btn s sm mybtn" id="myBtn">✏️ Můj záznam</button> <span class="badge">Komunitní projekt fanoušků</span></header><div class="community" role="note">🤝 <b>Komunitní projekt fanoušků.</b>
- Není spojený s Fantastic Future ani s pořadateli summitu. Za projektem stojí Jakub, fanoušek z Budějovic · <a href="mailto:savelijakub@gmail.com">savelijakub@gmail.com</a></div><section class="hero"><div><h1>Na <span class="g">Fantastic Future</span> nejezdi sám.</h1><p class="lead">16. 12. 2026 · <b>Forum Karlín, Praha</b>
-. Do budoucnosti se líp jede ve čtyřech. Zapíchni špendlík tam, odkud vyrážíš, napiš, kolik lidí vezmeš, a networking začni už cestou.</p><div class="ctas"><button class="btn p" data-open="driver">🚗 Nabízím místa v autě</button> <button class="btn s" data-open="passenger">🙋 Hledám odvoz</button> <button class="btn s" data-open="meetup">☕ Svolávám sraz předem</button></div></div><div 
-class="cast" aria-hidden="true"><div class="fx" aria-hidden="true"><div class="orb"></div><div class="halo-ring"></div><div class="floor"></div></div><div class="bubble" id="bubble"><small>Jarmil · robot č. 00</small>Píp! Spolujízda je networking ještě před networkingem.</div><img class="jarmil" src="img/jarmil.webp" alt="" width="312" height="440" decoding="async"></div></section><section 
-class="stats"><div class="stat"><b id="sDrivers">0</b><span>aut míří do Karlína</span></div><div class="stat"><b id="sSeats">0</b><span>volných míst</span></div><div class="stat"><b id="sKm">0</b><span>km nemusí ujet další auta</span></div><div class="stat"><b id="sCo2">0</b><span>kg CO₂ ušetříme, když se auta zaplní</span></div></section><button class="linkbtn howcalc" data-howcalc="1">
-Jak počítáme kilometry a CO₂?</button><div class="ended" id="ended"><b>Summit skončil, díky všem, kdo jeli spolu! 🚀</b><br><span style="color:var(--muted);font-size:14px">Jízdy a kontakty už se nezobrazují a provozovatel je smaže.</span></div><main class="main"><div class="leftcol"><section class="panel"><div class="maphead"><h2>Mapa odjezdů</h2><div class="legend"><span><i 
-style="background:var(--cyan)"></i>řidič</span><span><i style="background:var(--pink)"></i>hledá odvoz</span><span><i style="background:var(--yellow)"></i>sraz</span></div></div><div class="mapbox" id="mapbox"><div class="zoomctl" role="group" aria-label="Přiblížení mapy"><button type="button" id="zIn" aria-label="Přiblížit" title="Přiblížit (nebo roztáhni dvěma prsty / Ctrl + kolečko)">+</button>
- <button type="button" id="zOut" aria-label="Oddálit" title="Oddálit">−</button> <button type="button" id="zReset" aria-label="Celá republika" title="Celá republika">⤢</button></div><div class="pickbar" id="pickbar"><span>📍 Ťukni do mapy tam, odkud vyrážíš.</span><button id="pickCancel">Zrušit</button></div><svg id="map" viewBox="0 0 900 540" role="img" 
-aria-label="Mapa České republiky s místy odjezdů"><defs><linearGradient id="czfill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1e5a"/><stop offset="1" stop-color="#151545"/></linearGradient><linearGradient id="czstroke" x1="0" x2="1"><stop offset="0" stop-color="#ff3df0"/><stop offset=".5" stop-color="#8a5bff"/><stop offset="1" stop-color="#35f2ff"/></linearGradient><filter 
-id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#3a3a85"/></pattern><clipPath id="czclip"><path id="czclipPath"/></clipPath></defs><path id="czPath" 
-class="cz"/><rect width="900" height="540" fill="url(#dots)" clip-path="url(#czclip)"/><g id="cities"></g><g id="routes"></g><g id="dest"></g><g id="pins"></g><g id="temp"></g></svg><div class="zhint" id="zhint">Mapu přiblížíš dvěma prsty nebo Ctrl + kolečkem</div><div class="mapmsg" id="mapmsg"><img src="img/jarmil.webp" alt="" class="mmimg"><div id="mapmsgText">
-Ťukni na špendlík a uvidíš, kdo jede.</div></div><div class="popup" id="popup"><button class="x" id="popX" aria-label="Zavřít">×</button><div id="popBody"></div></div></div></section><section class="battle" style="margin:16px 0 0" id="battle" aria-live="polite"><div class="bh"><h2>⚔️ Souboj AI týmů</h2><span class="bsub" id="bsub">kolik lidí z kterého týmu jede do Karlína</span></div><div 
-class="bars" id="bars"></div></section></div><section class="panel"><div class="listhead"><h2>Kdo jede a odkud</h2><div class="filters" id="filters"><button class="chip on" data-f="all">Vše</button> <button class="chip" data-f="driver">🚗 Řidiči</button> <button class="chip" data-f="passenger">🙋 Hledají odvoz</button> <button class="chip" data-f="meetup">☕ Srazy</button></div><input 
-class="search" id="search" type="search" placeholder="Hledej město, jméno nebo téma…" autocomplete="off"><div class="aisel"><select id="teamFilter" aria-label="Filtrovat podle AI týmu"><option value="">🤖 Všechny AI týmy</option></select></div></div><div class="list" id="list"></div></section></main><footer class="foot"><div class="mode" id="mode">Načítám mapu…</div><div>
-Komunitní projekt fanoušků, nejde o oficiální web summitu a není spojený s jeho pořadateli. Provozuje ho Jakub, fanoušek z Budějovic (savelijakub@gmail.com). Kontakty zveřejňují účastníci sami a dobrovolně.<br><button class="linkbtn" data-legal="1">Pravidla a osobní údaje</button></div><div class="coffee">
-☕ Vzniklo u výběrové kávy nad novým iPhonem Duo, který jsme skládali a rozkládali tak dlouho, až z toho byla appka. 📱</div></footer></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="fTitle"><form class="sheet" id="form" novalidate><div class="shead"><h2 id="fTitle">Přidej se na mapu</h2><button type="button" class="close" id="closeModal" aria-label="Zavřít">✕
-</button></div><p class="sub" id="fSub">Motor startuje. Vyplň pár údajů a za minutu budeš na mapě.</p><div class="types"><input type="radio" name="type" id="tD" value="driver" checked="checked"><label for="tD"><span>🚗</span>Nabízím místa</label> <input type="radio" name="type" id="tP" value="passenger"><label for="tP"><span>🙋</span>Hledám odvoz</label> <input type="radio" name="type" id="tM" 
-value="meetup"><label for="tM"><span>☕</span>Sraz předem</label></div><input class="hp" id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="f"><label for="fName">Jméno nebo přezdívka</label><input id="fName" maxlength="40" placeholder="např. Jakub z jihu Čech" required></div><div class="f"><label for="fCity">Odkud vyrážíš</label><div class="where"><select 
-id="fCity"><option value="">Vyber město…</option></select> <button type="button" class="btn s sm" id="pickOnMap">📍 Na mapě</button></div><div class="picked" id="picked"></div></div><div class="f"><label for="fSpot">Upřesnění místa (nepovinné)</label><input id="fSpot" maxlength="60" placeholder="např. parkoviště u nádraží, D1, exit 21"></div><div class="grid2"><div class="f"><label for="fDate">
-Datum</label><input id="fDate" type="date" value="2026-12-16" min="2026-11-18" max="2026-12-16"></div><div class="f"><label for="fTime" id="fTimeLbl">Čas odjezdu</label><input id="fTime" type="time" value="09:30"></div></div><div class="f" id="fuelBox"><label>Čím jedeš <span class="opt">(podle toho spočítáme CO₂)</span></label><div class="tags" id="fuelChips"></div></div><div class="f" 
-id="seatsBox"><label id="seatsLbl">Kolik lidí můžeš vzít</label><div class="stepper"><button type="button" id="sMinus" aria-label="Méně">−</button><output id="seats">3</output><button type="button" id="sPlus" aria-label="Více">+</button></div></div><div class="f"><label>Kde tě lidé zastihnou <span class="opt">(vyplň aspoň jeden)</span></label><div class="cgrid"><div class="cin"><span>✉️</span>
-<input id="cEmail" type="email" inputmode="email" maxlength="80" placeholder="E-mail" autocomplete="email"></div><div class="cin"><span>📞</span><input id="cPhone" type="tel" inputmode="tel" maxlength="20" placeholder="Telefon" autocomplete="tel"></div><div class="cin"><span>📸</span><input id="cIg" maxlength="40" placeholder="Instagram, např. @jakub" autocapitalize="off" autocorrect="off" 
-spellcheck="false"></div><div class="cin"><span>💼</span><input id="cLi" maxlength="120" placeholder="LinkedIn profil nebo odkaz" autocapitalize="off" autocorrect="off" spellcheck="false"></div></div></div><details class="more" id="moreBox"><summary>✨ Něco o tobě: témata, AI tým a nálada <span class="opt">(nepovinné, 10 vteřin)</span></summary><div class="f"><label>O čem se chceš cestou bavit
-</label><div class="tags" id="tagBox"></div></div><div class="f"><label>Můj AI parťák <span class="opt">(můžeš vybrat víc)</span></label><div class="tags" id="aiBox"></div></div><div class="f"><label>Moje AI nálada <span class="opt">(vyber jednu)</span></label><div class="tags" id="moodBox"></div></div></details><div class="f"><label for="fNote">Vzkaz pro ostatní (nepovinné)</label><textarea 
-id="fNote" maxlength="240" placeholder="např. Mám místo na kufr, cestou stavím na kafe v Humpolci."></textarea></div><p class="sub" id="costHint" style="font-size:13px;margin:0 0 8px">💡 Spolujízda znamená jen podíl na nákladech (palivo, dálnice). Výdělečné jízdy sem nepatří.</p><label class="consent"><input type="checkbox" id="fConsent"> <span>Je mi 18 let nebo víc, souhlasím s <button 
-type="button" class="linkbtn" data-legal="1">pravidly</button> a s tím, že jméno a kontakty uvidí ostatní účastníci, kteří si stránku otevřou. Údaje se smažou po summitu, smazat je můžu i dřív.</span></label><div class="err" id="err"></div><button class="btn p" type="submit" style="width:100%;justify-content:center">🚀 Zapíchnout na mapu</button> <button class="btn s" type="button" id="delMine" 
-style="width:100%;justify-content:center;margin-top:8px;display:none">Smazat můj záznam</button></form></div><div class="modal" id="legal" role="dialog" aria-modal="true" aria-labelledby="lTitle"><div class="sheet legal"><div class="shead"><h2 id="lTitle">Pravidla a osobní údaje</h2><button type="button" class="close" data-closemodal="legal" aria-label="Zavřít">✕</button></div><p class="sub">
-Krátce a lidsky. Platí pro tuto komunitní stránku.</p><h3>Co stránka je</h3><p>Neoficiální komunitní nástěnka, na které se účastníci Fantastic Future Summitu (16. 12. 2026, Forum Karlín) domlouvají na společné cestě a setkání. Není spojená s pořadateli summitu. Název akce slouží jen k jejímu popisu.</p><h3>Pravidla</h3><ul><li>Jen pro osoby od 18 let.</li><li>
-Spolujízda znamená jen podíl na skutečných nákladech cesty (palivo, dálnice, parkování). Výdělečná přeprava sem nepatří.</li><li>Stránka lidi jen propojuje. Nikoho neověřuje a za jízdu, setkání ani domluvu mezi účastníky neodpovídá. Domlouváš se a jedeš na vlastní odpovědnost. Řidič dodržuje pravidla silničního provozu a má platné povinné ručení.</li><li>
-Nevhodné, falešné nebo cizí záznamy můžeš nahlásit tlačítkem 🚩. Provozovatel je smaže.</li><li>Kontakty ostatních používej jen k domluvě cesty nebo setkání. Žádný spam ani další šíření.</li></ul><h3>Osobní údaje</h3><ul><li><b>Kdo je spravuje:</b> <span id="opName"></span>.</li><li><b>Jaké:</b>
- jméno nebo přezdívka, místo a čas odjezdu, počet míst, kontakty, které sám vyplníš (e-mail, telefon, Instagram, LinkedIn), témata a vzkaz.</li><li><b>Proč a na jakém základě:</b> abys mohl domluvit spolujízdu nebo setkání. Na základě tvého souhlasu, který můžeš kdykoli odvolat smazáním záznamu.</li><li><b>Kdo je uvidí:</b>
- každý, kdo si tuhle stránku otevře. Vyplň proto jen kontakty, které chceš zveřejnit.</li><li><b>Kde jsou uložené:</b> v databázi Supabase v EU (Frankfurt). Stránku hostuje GitHub Pages (GitHub Inc., USA), který při návštěvě vidí tvou IP adresu jako každý web. Kontakty se nezobrazují v přehledu, načtou se až po kliknutí na „Chci se svézt“ a podobná tlačítka.</li><li><b>Ochrana proti spamu:</b>
- ukládáme jednosměrný otisk (hash) tvé IP adresy, abychom omezili počet záznamů z jednoho místa. Samotnou IP adresu neukládáme.</li><li><b>Jak dlouho:</b> od 17. 12. 2026 se záznamy přestanou zobrazovat a nejpozději do 31. 12. 2026 provozovatel smaže celou databázi.</li><li><b>Tvoje práva:</b>
- svůj záznam můžeš kdykoli upravit nebo smazat přes soukromý odkaz, který dostaneš po přidání (nebo tlačítkem ✏️ Můj záznam v tomtéž prohlížeči). Když odkaz ztratíš, napiš provozovateli. Máš právo na přístup, opravu, výmaz a stížnost u Úřadu pro ochranu osobních údajů (uoou.cz).</li><li>Stránka nepoužívá reklamní ani analytické cookies. Do tvého prohlížeče ukládá jen odkaz na tvou vlastní jízdu.
-</li></ul><button class="btn p" type="button" data-closemodal="legal" style="width:100%;justify-content:center;margin-top:10px">Rozumím</button></div></div><div class="modal" id="report" role="dialog" aria-modal="true" aria-labelledby="rTitle"><div class="sheet repbox"><div class="shead"><h2 id="rTitle">Nahlásit záznam</h2><button type="button" class="close" data-closemodal="report" 
-aria-label="Zavřít">✕</button></div><p class="sub" id="rWho"></p><div class="reasons" id="reasons"><button type="button" class="chip" data-r="Nevhodný obsah">Nevhodný obsah</button> <button type="button" class="chip" data-r="Falešný nebo cizí kontakt">Falešný / cizí kontakt</button> <button type="button" class="chip" data-r="Výdělečná přeprava">Výdělečná přeprava</button> <button type="button" 
-class="chip" data-r="Spam">Spam</button> <button type="button" class="chip" data-r="Jiné">Jiné</button></div><textarea id="rNote" maxlength="300" placeholder="Co přesně je špatně? (nepovinné)"></textarea><div class="err" id="rErr"></div><button class="btn p" type="button" id="rSend" style="width:100%;justify-content:center">🚩 Odeslat nahlášení</button></div></div><div class="modal" id="howcalc" 
-role="dialog" aria-modal="true" aria-labelledby="hTitle"><div class="sheet legal"><div class="shead"><h2 id="hTitle">Jak počítáme kilometry a CO₂</h2><button type="button" class="close" data-closemodal="howcalc" aria-label="Zavřít">✕</button></div><p class="sub">Jsou to odhady pro radost a motivaci, ne přesný audit.</p><h3>Vzdálenost</h3><p>
-Vzdušnou čarou z místa odjezdu do Forum Karlín, krát 1,25 za zatáčky a objížďky. Tam i zpátky.</p><h3>„km nemusí ujet další auta“</h3><p>Každé volné místo v autě = jeden člověk, který nemusí jet svým autem. Sečteme volná místa krát vzdálenost tam a zpátky. Je to strop: platí, když se všechna místa zaplní a spolujezdci by jinak jeli sami.</p><h3>„kg CO₂ ušetříme“</h3><p>
-Ušetřené kilometry krát 0,15 kg CO₂ na km, tedy odhad pro běžné auto na českých silnicích. Nová auta prodaná v ČR mají podle CDV v průměru 133 g CO₂/km z testu, v reálném provozu a u starších aut je to víc. Řidič by jel tak jako tak, proto se jeho auto do úspory nepočítá.</p><h3>„kg CO₂ na osobu“ u jízdy</h3><p>
-Cesta tam krát emise podle pohonu, vydělená počtem lidí v plném autě (řidič + volná místa):</p><ul><li>⚡ Elektro: 0,18 kWh/km × 0,45 kg CO₂/kWh (emisní faktor spotřeby elektřiny v ČR za rok 2025, MPO) ≈ 0,08 kg/km</li><li>🔌 Plug-in hybrid: 0,12 kg/km (na dálnici jede většinou na benzín)</li><li>🌿 Hybrid: 0,115 kg/km · 🟢 LPG / CNG: 0,13 kg/km · ⛽ Benzín / nafta: 0,15 kg/km</li></ul><p>
-Kdo pohon neuvede, počítáme ho jako běžné auto (0,15 kg/km). Elektroauto nabíjené z vlastní fotovoltaiky má emise ještě nižší.</p><button class="btn p" type="button" data-closemodal="howcalc" style="width:100%;justify-content:center;margin-top:10px">Jasně</button></div></div><div class="modal" id="done" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="sheet"><div class="shead">
-<h2 id="dTitle">Jsi na mapě! 🎉</h2><button type="button" class="close" data-closemodal="done" aria-label="Zavřít">✕</button></div><p class="sub">Tohle je tvůj <b>soukromý odkaz</b>. Přes něj svou jízdu kdykoli upravíš nebo smažeš, třeba i z mobilu. Ulož si ho a nikomu ho neposílej.</p><div class="linkbox"><input id="dLink" readonly="readonly" aria-label="Soukromý odkaz pro úpravu"><button 
-type="button" class="btn p sm" id="dCopy">📋 Kopírovat</button></div><a class="btn s sm" id="dMail" href="#" target="_blank" rel="noopener" style="text-decoration:none">✉️ Poslat si odkaz e-mailem</a><p class="sub" style="margin-top:12px;font-size:13px">V tomhle prohlížeči si tvou jízdu pamatujeme i bez odkazu: stačí tlačítko „✏️ Můj záznam“ nahoře.</p><button class="btn p" type="button" 
-data-closemodal="done" style="width:100%;justify-content:center;margin-top:6px">Hotovo</button></div></div><div class="toast" id="toast"></div><script src="app.js"></script></body>
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07071a">
+<meta name="description" content="Komunitní mapa spolujízd a srazů fanoušků na Fantastic Future Summit 16. 12. 2026 ve Forum Karlín. Nabídni místo v autě, najdi odvoz, potkej se předem.">
+<meta property="og:title" content="Na Fantastic Future nejezdi sám 🚗">
+<meta property="og:description" content="Komunitní mapa spolujízd a srazů fanoušků na Fantastic Future Summit. Nabídni místo v autě nebo najdi odvoz.">
+<meta property="og:image" content="https://savelijakub.github.io/spolujizda/img/jarmil.webp"><meta property="og:type" content="website">
+<title>Cesta do budoucnosti · spolujízdy na Fantastic Future Summit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07071a; --bg2:#0e0e2c; --card:#141438; --card2:#1b1b48; --line:#2b2b66;
+  --text:#f2f2ff; --muted:#a3a3cf; --cyan:#35f2ff; --pink:#ff3df0; --yellow:#ffd23d; --green:#4dff9b;
+  --grad:linear-gradient(100deg,#ff3df0 0%,#8a5bff 45%,#35f2ff 100%);
+  --r:18px;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{background:
+  radial-gradient(900px 500px at 85% -10%,rgba(255,61,240,.18),transparent 60%),
+  radial-gradient(800px 500px at -10% 30%,rgba(53,242,255,.12),transparent 60%),var(--bg);
+  min-height:100vh;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--cyan)}
+.wrap{max-width:1280px;margin:0 auto;padding:calc(14px + var(--sat)) calc(16px + var(--sar)) calc(28px + var(--sab)) calc(16px + var(--sal))}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:700;font-size:15px;letter-spacing:.02em}
+.brand .dot{width:30px;height:30px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:15px;box-shadow:0 0 18px rgba(255,61,240,.5)}
+.badge{font-size:11px;padding:5px 10px;border-radius:99px;border:1px dashed var(--line);color:var(--muted)}
+.count{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.count b{font-family:Unbounded;color:var(--text);font-size:18px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;margin:22px 0 18px}
+h1{font-family:Unbounded;font-weight:800;font-size:clamp(28px,5.2vw,58px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(15px,1.8vw,18px);line-height:1.5;margin:0 0 18px;max-width:640px}
+.lead b{color:var(--text)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:0;cursor:pointer;border-radius:14px;padding:13px 16px;font-weight:700;font-size:15px;display:inline-flex;gap:8px;align-items:center;transition:transform .15s,box-shadow .2s;min-height:48px}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--grad);color:#0b0b22;box-shadow:0 8px 28px rgba(255,61,240,.35)}
+.btn.s{background:var(--card2);border:1px solid var(--line)}
+.btn.s:hover{border-color:var(--cyan)}
+.btn.sm{padding:9px 12px;min-height:40px;font-size:14px;border-radius:12px}
+.cast{position:relative;height:330px;container-type:inline-size}
+.mmimg{width:46px;height:auto;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.emimg{height:120px;width:auto;display:block;margin:0 auto 8px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.cast{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:100%;align-items:end}
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.orb{position:absolute;right:0;bottom:6%;height:86%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 45% 40%,rgba(53,242,255,.30),rgba(138,91,255,.22) 45%,rgba(255,61,240,.08) 62%,transparent 72%);pointer-events:none}
+.halo-ring{position:absolute;right:4%;bottom:12%;height:72%;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,61,240,.45);animation:spin 28s linear infinite;pointer-events:none}
+.floor{position:absolute;right:6%;bottom:0;height:18px;width:min(240px,60%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(53,242,255,.55),rgba(138,91,255,.25) 45%,transparent 70%);filter:blur(2px);pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.jarmil{grid-column:2;grid-row:1;height:100%;width:auto;max-height:100%;max-width:min(54cqw,100%);object-fit:contain;object-position:bottom;align-self:end;position:relative;z-index:2;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55));animation:hop 2.6s ease-in-out infinite;transform-origin:bottom center;margin-right:2%}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-10px) rotate(-2.5deg)}60%{transform:translateY(-10px) rotate(2deg)}}
+.bubble{grid-column:1;grid-row:1;align-self:start;justify-self:end;position:relative;z-index:3;margin:26% -6px 0 0;max-width:min(280px,calc(100% + 6px));min-width:0;overflow-wrap:break-word;background:#fff;color:#151535;border-radius:18px 18px 4px 18px;padding:11px 14px;font-size:14px;font-weight:600;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .35s}
+.bubble::after{content:"";position:absolute;right:-9px;bottom:10px;border-width:9px 0 9px 12px;border-style:solid;border-color:transparent transparent transparent #fff}
+.bubble small{display:block;color:#6a6a99;font-weight:500;font-size:11px;margin-bottom:2px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.stat b{display:block;font-family:Unbounded;font-size:clamp(18px,2.6vw,26px)}
+.stat span{color:var(--muted);font-size:12.5px}
+
+/* main */
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.leftcol{min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.maphead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.maphead h2,.listhead h2{font-family:Unbounded;font-size:15px;margin:0}
+.legend{display:flex;gap:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.mapbox{position:relative;background:radial-gradient(circle at 40% 45%,#16164a,#0a0a24 70%);overflow:hidden}
+#map{touch-action:pan-y}
+#map.zoomed{touch-action:none;cursor:grab}
+#map.dragging{cursor:grabbing}
+.zoomctl{position:absolute;top:10px;right:10px;z-index:3;display:flex;flex-direction:column;gap:6px}
+.zoomctl button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(20,20,56,.92);color:var(--text);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.zoomctl button:disabled{opacity:.35;cursor:default}
+#zReset{font-size:17px}
+.mapmsg{transition:opacity .4s}
+.mapmsg.gone{opacity:0}
+@media (max-width:599px){
+  .zoomctl{flex-direction:row;top:8px;right:8px;gap:5px}
+  .zoomctl button{width:34px;height:34px;border-radius:10px;font-size:18px}
+  .zhint{top:auto;bottom:8px;font-size:11.5px}
+}
+.zhint{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;background:rgba(10,10,36,.92);border:1px solid var(--line);color:var(--muted);font-size:12.5px;padding:6px 10px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap}
+.zhint.on{opacity:1}
+#map{display:block;width:100%;height:auto;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.pickbar{position:absolute;top:10px;left:10px;right:10px;background:var(--yellow);color:#151535;border-radius:14px;padding:10px 12px;font-weight:700;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:3;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pickbar.on{display:flex}
+.pickbar button{background:#151535;color:#fff;border:0;border-radius:10px;padding:7px 10px;cursor:pointer}
+.mapmsg{position:absolute;left:10px;bottom:10px;display:flex;align-items:flex-end;gap:8px;pointer-events:none;max-width:calc(100% - 20px)}
+
+.mapmsg div{background:#fff;color:#151535;border-radius:14px 14px 14px 4px;padding:8px 11px;font-size:13px;font-weight:600;line-height:1.3}
+.popup{position:absolute;right:10px;bottom:10px;width:min(300px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;overscroll-behavior:contain;background:var(--card2);border:1px solid var(--cyan);border-radius:16px;padding:12px;display:none;z-index:4;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.popup.on{display:block}
+.popup .x{position:sticky;float:right;top:0;margin:-4px -4px 4px 8px;z-index:2;box-shadow:0 0 0 4px var(--card2);width:32px;height:32px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);color:var(--text);font-size:18px;line-height:1;cursor:pointer;padding:0;display:grid;place-items:center}
+
+#popBody b{word-break:break-word}
+
+.listhead{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px 12px;font-size:13px;cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--text);color:#0b0b22;border-color:var(--text);font-weight:700}
+.search{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
+.list{max-height:720px;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:10px}
+.ride{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px;transition:border-color .2s,box-shadow .2s}
+.ride.hl{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(53,242,255,.18)}
+.ride .row{display:flex;gap:10px;align-items:flex-start}
+.av{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;flex:none}
+.av.driver{background:rgba(53,242,255,.15)}.av.passenger{background:rgba(255,61,240,.15)}.av.meetup{background:rgba(255,210,61,.15)}
+.ride h3{margin:0;font-size:16px;line-height:1.2;word-break:break-word}
+.meta{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.4}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 8px;margin:6px 4px 0 0}
+.pill.seat{background:rgba(77,255,155,.14);color:var(--green)}
+.pill.tag{background:rgba(255,255,255,.06);color:var(--muted);font-weight:500}
+.pill.demo{background:rgba(255,210,61,.14);color:var(--yellow)}
+.pill.mine{background:rgba(53,242,255,.14);color:var(--cyan)}
+.note{font-size:14px;margin:8px 0 0;line-height:1.4;color:#d9d9f5;word-break:break-word}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.contact{margin-top:10px;background:var(--card2);border-radius:12px;padding:10px;font-size:14px;display:none;word-break:break-all}
+.contact.on{display:block}
+.empty{text-align:center;padding:30px 16px;color:var(--muted)}
+
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(3,3,15,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;z-index:20;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:24px;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:18px 18px calc(18px + var(--sab));position:relative}
+.sheet h2{font-family:Unbounded;font-size:20px;margin:4px 0 4px;line-height:1.25}
+.sheet .sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+
+.shead{position:sticky;top:-18px;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:var(--card);margin:-18px -18px 6px;padding:18px 18px 8px;border-radius:24px 24px 0 0}
+.shead h2{margin:0!important;flex:1;min-width:0}
+.close{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-size:18px;display:grid;place-items:center;padding:0;margin:-4px -4px 0 0}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.types label{border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;line-height:1.25}
+.types label span{display:block;font-size:22px;margin-bottom:3px}
+.types input{position:absolute;opacity:0;pointer-events:none}
+.types input:checked+label{border-color:var(--pink);background:rgba(255,61,240,.12)}
+.f{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}
+.f label{font-size:13px;color:var(--muted);font-weight:600}
+.f input,.f select,.f textarea{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;width:100%;min-height:46px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.f textarea{min-height:70px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.where{display:flex;gap:8px}
+.where select{flex:1}
+.picked{font-size:13px;color:var(--green);min-height:18px}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-size:20px;cursor:pointer}
+.stepper output{font-family:Unbounded;font-size:20px;min-width:30px;text-align:center}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags input{position:absolute;opacity:0;pointer-events:none}
+.tags label{border:1px solid var(--line);border-radius:99px;padding:7px 11px;font-size:13px;cursor:pointer;color:var(--muted)}
+.tags input:checked+label{background:var(--cyan);color:#0b0b22;border-color:var(--cyan);font-weight:700}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cin{display:flex;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding-left:10px}
+.cin:focus-within{outline:2px solid var(--cyan);outline-offset:1px}
+.cin span{font-size:16px;flex:none}
+.f .cin input{border:0;background:transparent;outline:none!important;padding-left:8px}
+.clist{display:flex;flex-direction:column;gap:8px}
+.citem{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.citem .lbl{font-size:11px;color:var(--muted);width:100%;margin-bottom:-4px}
+.citem b{flex:1;min-width:0;word-break:break-all}
+.citem .btn{padding:6px 10px;min-height:34px;font-size:13px;text-decoration:none}
+.mybtn{display:none}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.linkbox{display:flex;gap:8px;margin:10px 0}
+.linkbox input{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.community{margin:12px 0 0;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:13px;line-height:1.45;color:var(--muted)}
+.community b{color:var(--text)}
+.community a{color:var(--cyan);white-space:nowrap}
+.more{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:11px;background:rgba(255,255,255,.02)}
+.more summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"▾";margin-left:auto;color:var(--muted)}
+.more[open] summary::after{content:"▴"}
+.more[open] summary{margin-bottom:10px}
+.bad{outline:2px solid #ff7a9a!important;outline-offset:2px;border-radius:12px}
+.pill.fuel{background:rgba(53,242,255,.1);color:var(--cyan)}
+.pill.co2{background:rgba(77,255,155,.08);color:#9dffc6;font-weight:500}
+.howcalc{display:block;margin:-10px 0 16px;font-size:12.5px}
+.coffee{margin-top:10px;font-size:12.5px;color:var(--muted);text-align:center;width:100%}
+.battle{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 0 18px}
+.battle .bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.battle h2{font-family:Unbounded;font-size:15px;margin:0}
+.battle .bsub{color:var(--muted);font-size:12.5px}
+.bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 16px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;font-size:13px}
+.bar .bn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .bc{color:var(--muted);font-size:12px;white-space:nowrap}
+.bar .bt{grid-column:1/-1;height:8px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar .bt i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .5s}
+.bempty{color:var(--muted);font-size:13px}
+.bmore{grid-column:1/-1;justify-self:start;margin-top:4px}
+.pill.ai{background:rgba(138,91,255,.18);color:#c9b8ff}
+.pill.mood{background:rgba(255,61,240,.13);color:#ff9cf6}
+.match{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;border-radius:10px;padding:5px 9px;background:rgba(77,255,155,.1);color:var(--green);border:1px dashed rgba(77,255,155,.35)}
+.match.hot{background:rgba(255,122,61,.12);color:#ffb37a;border-color:rgba(255,160,90,.4)}
+.aisel{display:flex;gap:8px}
+.aisel select{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;min-height:40px;max-width:100%}
+.opt{font-size:12px;color:var(--muted);font-weight:400}
+.guidelink{display:block;margin-top:14px;font-size:14px}
+.steps{margin:6px 0 12px;padding-left:22px;display:grid;gap:10px;line-height:1.5}
+.steps b{color:var(--text)}
+a.badge{text-decoration:none}
+.linkbtn{background:none;border:0;color:var(--cyan);text-decoration:underline;cursor:pointer;padding:0;font-size:inherit}
+.legal h3{font-family:Unbounded;font-size:14px;margin:16px 0 6px}
+.legal p,.legal li{font-size:14px;line-height:1.5;color:#d9d9f5}
+.legal ul{padding-left:18px;margin:6px 0}
+.pill.rep{background:rgba(255,122,154,.16);color:#ff7a9a}
+.modbar{display:none;background:rgba(255,122,154,.12);border:1px solid rgba(255,122,154,.4);border-radius:14px;padding:10px 12px;margin:0 0 14px;font-size:13.5px}
+.modbar.on{display:block}
+.ended{display:none;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:0 0 16px}
+.ended.on{display:block}
+.repbox textarea{width:100%;min-height:80px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:16px}
+.reasons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:6px 0 14px}
+.consent input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--pink)}
+.err{color:#ff7a9a;font-size:13px;min-height:18px;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--sab));transform:translateX(-50%) translateY(30px);opacity:0;background:var(--text);color:#0b0b22;font-weight:700;padding:12px 16px;border-radius:14px;z-index:40;transition:.3s;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{margin-top:22px;color:var(--muted);font-size:12.5px;line-height:1.5;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.foot .mode{border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.toggle{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);cursor:pointer}
+.toggle input{accent-color:var(--yellow);width:16px;height:16px}
+
+/* svg map styles */
+.cz{fill:url(#czfill);stroke:url(#czstroke);stroke-width:2.2;filter:url(#glow);vector-effect:non-scaling-stroke}
+.city circle{fill:#8c8cc8}
+.city text{fill:#9d9dd4;font-size:12px;font-family:"Space Grotesk";paint-order:stroke;stroke:#0b0b24;stroke-width:3px}
+.route{fill:none;vector-effect:non-scaling-stroke;stroke-width:2;stroke-dasharray:6 7;animation:dash 1.6s linear infinite;opacity:.75}
+.route.driver{stroke:var(--cyan)}.route.passenger{stroke:var(--pink)}.route.meetup{stroke:var(--yellow)}
+.route.hl{stroke-width:3.5;opacity:1}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.pin{cursor:pointer}
+.pin .halo{opacity:.25}
+.pin text{font-size:15px;pointer-events:none}
+.pin:hover .ring,.pin.hl .ring{stroke:#fff;stroke-width:3}
+.dest .pulse{fill:none;stroke:var(--pink);stroke-width:2;transform-origin:center;transform-box:fill-box;animation:pulse 2s ease-out infinite}
+@keyframes pulse{from{transform:scale(.4);opacity:1}to{transform:scale(2.6);opacity:0}}
+.dest text{font-family:Unbounded;font-weight:700;fill:#fff;font-size:13px;paint-order:stroke;stroke:#0b0b24;stroke-width:4px}
+.tempPin{animation:drop .4s ease-out}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+
+/* ---- layout breakpoints ----
+   iPhone Duo in Safari 27.1: outer display ≈382 CSS px wide (side controls take a strip on the right),
+   inner display ≈669×951 portrait / 951×669 landscape, book posture splits at the fold. */
+@media (min-width:900px) and (max-width:1180px){
+  .hero{grid-template-columns:1.05fr .95fr}
+}
+@media (max-width:899px){
+  .main{grid-template-columns:1fr}
+  .list{max-height:none}
+  .hero{grid-template-columns:1fr}
+  .cast{height:270px;max-width:520px;width:100%;margin:0 auto}
+}
+/* inner display portrait (≈600–899 wide): text and mascots side by side, all four stats in one row */
+@media (min-width:600px) and (max-width:899px){
+  .cast{height:270px}
+  .bubble{font-size:12.5px;padding:8px 11px}
+  .stats{grid-template-columns:repeat(4,1fr);gap:8px}
+  .stat span{font-size:12px}
+  .cgrid{grid-template-columns:1fr 1fr}
+}
+/* inner display landscape (≈900–1000 wide, short): map and list side by side, both fit the screen */
+@media (min-width:900px) and (max-height:760px){
+  .hero{margin:12px 0 10px}
+  h1{font-size:clamp(28px,4vw,44px)}
+  .lead{margin-bottom:12px}
+  .cast{height:230px}
+  .main{align-items:stretch}
+  .list{max-height:calc(100dvh - 150px)}
+}
+@media (max-width:599px){
+  #popBody .note,#popBody .pill.ai,#popBody .pill.mood{display:none}
+  .popup{padding:10px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .ctas .btn{flex:1 1 100%;justify-content:center}
+  .cast{height:230px}
+  .bubble{font-size:13px;max-width:220px}
+  .types label{font-size:12px}
+  .modal{align-items:flex-end;padding:0}
+  .sheet{border-radius:24px 24px 0 0;max-height:94dvh;width:100%}
+  .grid2,.cgrid{grid-template-columns:1fr}
+  .bars{grid-template-columns:1fr;gap:6px}
+  .count{display:none}
+}
+/* outer display: narrow AND short — keep the map close to the top */
+@media (max-width:599px) and (max-height:720px){
+  .wrap{padding-top:calc(10px + var(--sat))}
+  .hero{margin:12px 0 10px}
+  h1{font-size:27px;margin-bottom:8px}
+  .lead{font-size:14.5px;margin-bottom:12px}
+  .ctas{gap:8px}
+  .ctas .btn{min-height:44px;padding:10px 14px}
+  .ctas .btn.s{flex:1 1 calc(50% - 4px);font-size:14px}
+  .cast{height:200px}
+  .bubble{font-size:12.5px;padding:7px 10px}
+  .stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+  .stat{padding:8px 8px;border-radius:12px}
+  .stat b{font-size:16px}
+  .stat span{font-size:10.5px;line-height:1.2;display:block}
+  .types{gap:6px}.types label{padding:8px 4px}
+}
+@media (max-width:360px){
+  .brand{font-size:13px}
+  .stat b{font-size:17px}
+  .mmimg{display:none}
+}
+/* ---- foldables: book posture (fold runs top–bottom) → map on the left page, list on the right ----
+   Uses the CSS Viewport Segments API when present; the .seg-h class is a JS fallback. */
+@media (horizontal-viewport-segments:2){
+  .wrap{max-width:none;padding-left:calc(12px + var(--sal));padding-right:calc(12px + var(--sar))}
+  .main{grid-template-columns:calc(env(viewport-segment-width 0 0) - 24px) calc(env(viewport-segment-width 1 0) - 24px);
+        gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 24px)}
+  .hero{grid-template-columns:calc(env(viewport-segment-width 0 0) - 24px) 1fr;gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 24px)}
+  .list{max-height:calc(100dvh - 140px)}
+}
+html.seg-h .wrap{max-width:none}
+html.seg-h .main,html.seg-h .hero{grid-template-columns:var(--seg0) var(--seg1);gap:var(--seggap)}
+html.seg-h .list{max-height:calc(100dvh - 140px)}
+/* tabletop posture (fold runs left–right) → map on the top half, everything else scrolls below */
+@media (vertical-viewport-segments:2){
+  .mapbox{max-height:env(viewport-segment-height 0 0)}
+}
+html.seg-v .mapbox{max-height:var(--segtop)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gPink" x1="0" x2="1"><stop offset="0" stop-color="#ff3df0"/><stop offset="1" stop-color="#8a5bff"/></linearGradient>
+</defs></svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="dot">🚀</div>Cesta do budoucnosti</div>
+    <div class="count"><span id="daysVerb">do summitu zbývá</span><b id="days">–</b><span id="daysWord">dní</span></div>
+    <button class="btn s sm mybtn" id="myBtn">✏️ Můj záznam</button>
+    <a class="badge" href="#o-projektu">Komunitní projekt fanoušků ↓</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Na <span class="g">Fantastic Future</span> nejezdi sám.</h1>
+      <p class="lead">16. 12. 2026 · <b>Forum Karlín, Praha</b>. Do budoucnosti se líp jede ve čtyřech. Zapíchni špendlík tam, odkud vyrážíš, napiš, kolik lidí vezmeš, a networking začni už cestou.</p>
+      <div class="ctas">
+        <button class="btn p" data-open="driver">🚗 Nabízím místa v autě</button>
+        <button class="btn s" data-open="passenger">🙋 Hledám odvoz</button>
+        <button class="btn s" data-open="meetup">☕ Svolávám sraz předem</button>
+      </div>
+      <button class="linkbtn guidelink" data-guide="1">❓ Jak to funguje? Návod krok za krokem</button>
+    </div>
+    <div class="cast" aria-hidden="true">
+      <div class="fx" aria-hidden="true"><div class="orb"></div><div class="halo-ring"></div><div class="floor"></div></div>
+      <div class="bubble" id="bubble"><small>Jarmil · robot č. 00</small>Píp! Spolujízda je networking ještě před networkingem.</div>
+      <img class="jarmil" src="img/jarmil.webp" alt="" width="312" height="440" decoding="async">
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><b id="sDrivers">0</b><span>aut míří do Karlína</span></div>
+    <div class="stat"><b id="sSeats">0</b><span>volných míst</span></div>
+    <div class="stat"><b id="sKm">0</b><span>km nemusí ujet další auta</span></div>
+    <div class="stat"><b id="sCo2">0</b><span>kg CO₂ ušetříme, když se auta zaplní</span></div>
+  </section>
+  <button class="linkbtn howcalc" data-howcalc="1">Jak počítáme kilometry a CO₂?</button>
+
+  <div class="ended" id="ended"><b>Summit skončil, díky všem, kdo jeli spolu! 🚀</b><br><span style="color:var(--muted);font-size:14px">Jízdy a kontakty už se nezobrazují a provozovatel je smaže.</span></div>
+  <main class="main">
+    <div class="leftcol">
+    <section class="panel">
+      <div class="maphead">
+        <h2>Mapa odjezdů</h2>
+        <div class="legend"><span><i style="background:var(--cyan)"></i>řidič</span><span><i style="background:var(--pink)"></i>hledá odvoz</span><span><i style="background:var(--yellow)"></i>sraz</span></div>
+      </div>
+      <div class="mapbox" id="mapbox">
+        <div class="zoomctl" role="group" aria-label="Přiblížení mapy">
+          <button type="button" id="zIn" aria-label="Přiblížit" title="Přiblížit (nebo roztáhni dvěma prsty / Ctrl + kolečko)">+</button>
+          <button type="button" id="zOut" aria-label="Oddálit" title="Oddálit">−</button>
+          <button type="button" id="zReset" aria-label="Celá republika" title="Celá republika">⤢</button>
+        </div>
+        <div class="pickbar" id="pickbar"><span>📍 Ťukni do mapy tam, odkud vyrážíš.</span><button id="pickCancel">Zrušit</button></div>
+        <svg id="map" viewBox="0 0 900 540" role="img" aria-label="Mapa České republiky s místy odjezdů">
+          <defs>
+            <linearGradient id="czfill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1e5a"/><stop offset="1" stop-color="#151545"/></linearGradient>
+            <linearGradient id="czstroke" x1="0" x2="1"><stop offset="0" stop-color="#ff3df0"/><stop offset=".5" stop-color="#8a5bff"/><stop offset="1" stop-color="#35f2ff"/></linearGradient>
+            <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#3a3a85"/></pattern>
+            <clipPath id="czclip"><path id="czclipPath"/></clipPath>
+          </defs>
+          <path id="czPath" class="cz"/>
+          <rect width="900" height="540" fill="url(#dots)" clip-path="url(#czclip)"/>
+          <g id="cities"></g>
+          <g id="routes"></g>
+          <g id="dest"></g>
+          <g id="pins"></g>
+          <g id="temp"></g>
+        </svg>
+        <div class="zhint" id="zhint">Mapu přiblížíš dvěma prsty nebo Ctrl + kolečkem</div>
+        <div class="mapmsg" id="mapmsg"><img src="img/jarmil.webp" alt="" class="mmimg"><div id="mapmsgText">Ťukni na špendlík a uvidíš, kdo jede.</div></div>
+        <div class="popup" id="popup"><button class="x" id="popX" aria-label="Zavřít">×</button><div id="popBody"></div></div>
+      </div>
+    </section>
+  <section class="battle" style="margin:16px 0 0" id="battle" aria-live="polite">
+    <div class="bh"><h2>⚔️ Souboj AI týmů</h2><span class="bsub" id="bsub">kolik lidí z kterého týmu jede do Karlína</span></div>
+    <div class="bars" id="bars"></div>
+  </section>
+    </div>
+
+    <section class="panel">
+      <div class="listhead">
+        <h2>Kdo jede a odkud</h2>
+        <div class="filters" id="filters">
+          <button class="chip on" data-f="all">Vše</button>
+          <button class="chip" data-f="driver">🚗 Řidiči</button>
+          <button class="chip" data-f="passenger">🙋 Hledají odvoz</button>
+          <button class="chip" data-f="meetup">☕ Srazy</button>
+        </div>
+        <input class="search" id="search" type="search" placeholder="Hledej město, jméno nebo téma…" autocomplete="off">
+        <div class="aisel"><select id="teamFilter" aria-label="Filtrovat podle AI týmu"><option value="">🤖 Všechny AI týmy</option></select></div>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+  </main>
+
+  <footer class="foot" id="o-projektu">
+    <div class="mode" id="mode">Načítám mapu…</div>
+    <div>🤝 <b>Komunitní projekt fanoušků</b>, nejde o oficiální web summitu a není spojený s Fantastic Future ani s jeho pořadateli. Provozuje ho Jakub, fanoušek z Budějovic (<a href="mailto:savelijakub@gmail.com" style="color:var(--cyan)">savelijakub@gmail.com</a>). Kontakty zveřejňují účastníci sami a dobrovolně.
+      <br><button class="linkbtn" data-guide="1">Jak to funguje</button> · <button class="linkbtn" data-legal="1">Pravidla a osobní údaje</button></div>
+    <div class="coffee">☕ Vzniklo u výběrové kávy nad novým iPhonem Duo, který jsme skládali a rozkládali tak dlouho, až z toho byla appka. 📱</div>
+  </footer>
+</div>
+
+<!-- Add form -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="fTitle">
+  <form class="sheet" id="form" novalidate>
+    <div class="shead"><h2 id="fTitle">Přidej se na mapu</h2><button type="button" class="close" id="closeModal" aria-label="Zavřít">✕</button></div>
+    <p class="sub" id="fSub">Motor startuje. Vyplň pár údajů a za minutu budeš na mapě.</p>
+    <p class="sub" style="margin-top:-6px"><button type="button" class="linkbtn" data-guide="1">❓ Jak to funguje?</button></p>
+
+    <div class="types">
+      <input type="radio" name="type" id="tD" value="driver" checked><label for="tD"><span>🚗</span>Nabízím místa</label>
+      <input type="radio" name="type" id="tP" value="passenger"><label for="tP"><span>🙋</span>Hledám odvoz</label>
+      <input type="radio" name="type" id="tM" value="meetup"><label for="tM"><span>☕</span>Sraz předem</label>
+    </div>
+
+    <input class="hp" id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="f"><label for="fName">Jméno nebo přezdívka</label><input id="fName" maxlength="40" placeholder="např. Jakub z jihu Čech" required></div>
+
+    <div class="f">
+      <label for="fCity">Odkud vyrážíš</label>
+      <div class="where">
+        <select id="fCity"><option value="">Vyber město…</option></select>
+        <button type="button" class="btn s sm" id="pickOnMap">📍 Na mapě</button>
+      </div>
+      <div class="picked" id="picked"></div>
+    </div>
+    <div class="f"><label for="fSpot">Upřesnění místa (nepovinné)</label><input id="fSpot" maxlength="60" placeholder="např. parkoviště u nádraží, D1, exit 21"></div>
+
+    <div class="grid2">
+      <div class="f"><label for="fDate">Datum</label><input id="fDate" type="date" value="2026-12-16" min="2026-11-18" max="2026-12-16"></div>
+      <div class="f"><label for="fTime" id="fTimeLbl">Čas odjezdu</label><input id="fTime" type="time" value="09:30"></div>
+    </div>
+
+    <div class="f" id="fuelBox"><label>Čím jedeš <span class="opt">(podle toho spočítáme CO₂)</span></label>
+      <div class="tags" id="fuelChips"></div>
+    </div>
+
+    <div class="f" id="seatsBox">
+      <label id="seatsLbl">Kolik lidí můžeš vzít</label>
+      <div class="stepper"><button type="button" id="sMinus" aria-label="Méně">−</button><output id="seats">3</output><button type="button" id="sPlus" aria-label="Více">+</button></div>
+    </div>
+
+    <div class="f"><label>Kde tě lidé zastihnou <span class="opt">(vyplň aspoň jeden)</span></label>
+      <div class="cgrid">
+        <div class="cin"><span>✉️</span><input id="cEmail" type="email" inputmode="email" maxlength="80" placeholder="E-mail" autocomplete="email"></div>
+        <div class="cin"><span>📞</span><input id="cPhone" type="tel" inputmode="tel" maxlength="20" placeholder="Telefon" autocomplete="tel"></div>
+        <div class="cin"><span>📸</span><input id="cIg" maxlength="40" placeholder="Instagram, např. @jakub" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+        <div class="cin"><span>💼</span><input id="cLi" maxlength="120" placeholder="LinkedIn profil nebo odkaz" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      </div>
+    </div>
+
+    <details class="more" id="moreBox"><summary>✨ Něco o tobě: témata, AI tým a nálada <span class="opt">(nepovinné, 10 vteřin)</span></summary>
+    <div class="f"><label>O čem se chceš cestou bavit</label>
+      <div class="tags" id="tagBox"></div>
+    </div>
+    <div class="f"><label>Můj AI parťák <span class="opt">(můžeš vybrat víc)</span></label>
+      <div class="tags" id="aiBox"></div>
+    </div>
+    <div class="f"><label>Moje AI nálada <span class="opt">(vyber jednu)</span></label>
+      <div class="tags" id="moodBox"></div>
+    </div>
+    </details>
+
+    <div class="f"><label for="fNote">Vzkaz pro ostatní (nepovinné)</label><textarea id="fNote" maxlength="240" placeholder="např. Mám místo na kufr, cestou stavím na kafe v Humpolci."></textarea></div>
+
+    <p class="sub" id="costHint" style="font-size:13px;margin:0 0 8px">💡 Spolujízda znamená jen podíl na nákladech (palivo, dálnice). Výdělečné jízdy sem nepatří.</p>
+    <label class="consent"><input type="checkbox" id="fConsent"> <span>Je mi 18 let nebo víc, souhlasím s <button type="button" class="linkbtn" data-legal="1">pravidly</button> a s tím, že jméno a kontakty uvidí ostatní účastníci, kteří si stránku otevřou. Údaje se smažou po summitu, smazat je můžu i dřív.</span></label>
+    <div class="err" id="err"></div>
+    <button class="btn p" type="submit" style="width:100%;justify-content:center">🚀 Zapíchnout na mapu</button>
+    <button class="btn s" type="button" id="delMine" style="width:100%;justify-content:center;margin-top:8px;display:none">Smazat můj záznam</button>
+  </form>
+</div>
+
+<div class="modal" id="legal" role="dialog" aria-modal="true" aria-labelledby="lTitle">
+  <div class="sheet legal">
+    <div class="shead"><h2 id="lTitle">Pravidla a osobní údaje</h2><button type="button" class="close" data-closemodal="legal" aria-label="Zavřít">✕</button></div>
+    <p class="sub">Krátce a lidsky. Platí pro tuto komunitní stránku.</p>
+    <h3>Co stránka je</h3>
+    <p>Neoficiální komunitní nástěnka, na které se účastníci Fantastic Future Summitu (16. 12. 2026, Forum Karlín) domlouvají na společné cestě a setkání. Není spojená s pořadateli summitu. Název akce slouží jen k jejímu popisu.</p>
+    <h3>Pravidla</h3>
+    <ul>
+      <li>Jen pro osoby od 18 let.</li>
+      <li>Spolujízda znamená jen podíl na skutečných nákladech cesty (palivo, dálnice, parkování). Výdělečná přeprava sem nepatří.</li>
+      <li>Stránka lidi jen propojuje. Nikoho neověřuje a za jízdu, setkání ani domluvu mezi účastníky neodpovídá. Domlouváš se a jedeš na vlastní odpovědnost. Řidič dodržuje pravidla silničního provozu a má platné povinné ručení.</li>
+      <li>Nevhodné, falešné nebo cizí záznamy můžeš nahlásit tlačítkem 🚩. Provozovatel je smaže.</li>
+      <li>Kontakty ostatních používej jen k domluvě cesty nebo setkání. Žádný spam ani další šíření.</li>
+    </ul>
+    <h3>Osobní údaje</h3>
+    <ul>
+      <li><b>Kdo je spravuje:</b> <span id="opName"></span>.</li>
+      <li><b>Jaké:</b> jméno nebo přezdívka, místo a čas odjezdu, počet míst, kontakty, které sám vyplníš (e-mail, telefon, Instagram, LinkedIn), témata a vzkaz.</li>
+      <li><b>Proč a na jakém základě:</b> abys mohl domluvit spolujízdu nebo setkání. Na základě tvého souhlasu, který můžeš kdykoli odvolat smazáním záznamu.</li>
+      <li><b>Kdo je uvidí:</b> každý, kdo si tuhle stránku otevře. Vyplň proto jen kontakty, které chceš zveřejnit.</li>
+      <li><b>Kde jsou uložené:</b> v databázi Supabase v EU (Frankfurt). Stránku hostuje GitHub Pages (GitHub Inc., USA), který při návštěvě vidí tvou IP adresu jako každý web. Kontakty se nezobrazují v přehledu, načtou se až po kliknutí na „Chci se svézt“ a podobná tlačítka.</li>
+      <li><b>Ochrana proti spamu:</b> ukládáme jednosměrný otisk (hash) tvé IP adresy, abychom omezili počet záznamů z jednoho místa. Samotnou IP adresu neukládáme.</li>
+      <li><b>Jak dlouho:</b> od 17. 12. 2026 se záznamy přestanou zobrazovat a nejpozději do 31. 12. 2026 provozovatel smaže celou databázi.</li>
+      <li><b>Tvoje práva:</b> svůj záznam můžeš kdykoli upravit nebo smazat přes soukromý odkaz, který dostaneš po přidání (nebo tlačítkem ✏️ Můj záznam v tomtéž prohlížeči). Když odkaz ztratíš, napiš provozovateli. Máš právo na přístup, opravu, výmaz a stížnost u Úřadu pro ochranu osobních údajů (uoou.cz).</li>
+      <li>Stránka nepoužívá reklamní ani analytické cookies. Do tvého prohlížeče ukládá jen odkaz na tvou vlastní jízdu.</li>
+    </ul>
+    <button class="btn p" type="button" data-closemodal="legal" style="width:100%;justify-content:center;margin-top:10px">Rozumím</button>
+  </div>
+</div>
+
+<div class="modal" id="report" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="sheet repbox">
+    <div class="shead"><h2 id="rTitle">Nahlásit záznam</h2><button type="button" class="close" data-closemodal="report" aria-label="Zavřít">✕</button></div>
+    <p class="sub" id="rWho"></p>
+    <div class="reasons" id="reasons">
+      <button type="button" class="chip" data-r="Nevhodný obsah">Nevhodný obsah</button>
+      <button type="button" class="chip" data-r="Falešný nebo cizí kontakt">Falešný / cizí kontakt</button>
+      <button type="button" class="chip" data-r="Výdělečná přeprava">Výdělečná přeprava</button>
+      <button type="button" class="chip" data-r="Spam">Spam</button>
+      <button type="button" class="chip" data-r="Jiné">Jiné</button>
+    </div>
+    <textarea id="rNote" maxlength="300" placeholder="Co přesně je špatně? (nepovinné)"></textarea>
+    <div class="err" id="rErr"></div>
+    <button class="btn p" type="button" id="rSend" style="width:100%;justify-content:center">🚩 Odeslat nahlášení</button>
+  </div>
+</div>
+
+<div class="modal" id="howcalc" role="dialog" aria-modal="true" aria-labelledby="hTitle">
+  <div class="sheet legal">
+    <div class="shead"><h2 id="hTitle">Jak počítáme kilometry a CO₂</h2><button type="button" class="close" data-closemodal="howcalc" aria-label="Zavřít">✕</button></div>
+    <p class="sub">Jsou to odhady pro radost a motivaci, ne přesný audit.</p>
+    <h3>Vzdálenost</h3>
+    <p>Vzdušnou čarou z místa odjezdu do Forum Karlín, krát 1,25 za zatáčky a objížďky. Tam i zpátky.</p>
+    <h3>„km nemusí ujet další auta“</h3>
+    <p>Každé volné místo v autě = jeden člověk, který nemusí jet svým autem. Sečteme volná místa krát vzdálenost tam a zpátky. Je to strop: platí, když se všechna místa zaplní a spolujezdci by jinak jeli sami.</p>
+    <h3>„kg CO₂ ušetříme“</h3>
+    <p>Ušetřené kilometry krát 0,15 kg CO₂ na km, tedy odhad pro běžné auto na českých silnicích. Nová auta prodaná v ČR mají podle CDV v průměru 133 g CO₂/km z testu, v reálném provozu a u starších aut je to víc. Řidič by jel tak jako tak, proto se jeho auto do úspory nepočítá.</p>
+    <h3>„kg CO₂ na osobu“ u jízdy</h3>
+    <p>Cesta tam krát emise podle pohonu, vydělená počtem lidí v plném autě (řidič + volná místa):</p>
+    <ul>
+      <li>⚡ Elektro: 0,18 kWh/km × 0,45 kg CO₂/kWh (emisní faktor spotřeby elektřiny v ČR za rok 2025, MPO) ≈ 0,08 kg/km</li>
+      <li>🔌 Plug-in hybrid: 0,12 kg/km (na dálnici jede většinou na benzín)</li>
+      <li>🌿 Hybrid: 0,115 kg/km · 🟢 LPG / CNG: 0,13 kg/km · ⛽ Benzín / nafta: 0,15 kg/km</li>
+    </ul>
+    <p>Kdo pohon neuvede, počítáme ho jako běžné auto (0,15 kg/km). Elektroauto nabíjené z vlastní fotovoltaiky má emise ještě nižší.</p>
+    <button class="btn p" type="button" data-closemodal="howcalc" style="width:100%;justify-content:center;margin-top:10px">Jasně</button>
+  </div>
+</div>
+
+<div class="modal" id="guide" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="sheet legal">
+    <div class="shead"><h2 id="gTitle">Jak to funguje</h2><button type="button" class="close" data-closemodal="guide" aria-label="Zavřít">✕</button></div>
+    <p class="sub">Za dvě minuty jsi na mapě. Bez registrace a bez hesla.</p>
+    <ol class="steps">
+      <li><b>Vyber, co chceš.</b> 🚗 Nabízíš místa v autě, 🙋 hledáš odvoz, nebo ☕ svoláváš sraz předem (třeba kafe na cestě).</li>
+      <li><b>Řekni, odkud a kdy.</b> Vyber město ze seznamu, nebo ťukni přímo do mapy. Přidej datum, čas a kolik lidí vezmeš nebo kolik vás jede.</li>
+      <li><b>Dej aspoň jeden kontakt.</b> E-mail, telefon, Instagram nebo LinkedIn. V přehledu se nezobrazí, ukáže se až tomu, kdo klikne „Chci se svézt“.</li>
+      <li><b>Volitelně přidej něco o sobě.</b> AI tým, náladu, témata, která tě baví. Podle nich ti ukážeme, s kým si cestou nejvíc pokecáš.</li>
+      <li><b>Ulož si soukromý odkaz.</b> Po uložení dostaneš odkaz, přes který jízdu kdykoli upravíš nebo smažeš. Ulož si ho, nikomu ho neposílej. V tomhle prohlížeči ti funguje i tlačítko „✏️ Můj záznam“.</li>
+      <li><b>Domluv se napřímo.</b> Najdi jízdu na mapě nebo v seznamu, klikni „Chci se svézt“, „Svezu tě“ nebo „Přidám se“ a ozvi se přes kontakt. Detaily (místo vyzvednutí, benzín, playlist) si domluvíte spolu.</li>
+      <li><b>Po summitu vše zmizí.</b> Od 17. 12. jízdy skryjeme a data smažeme nejpozději 31. 12. 2026.</li>
+    </ol>
+    <p class="sub" style="font-size:13px">Spolujízdu si domlouváte mezi sebou, projekt za jízdy neručí. Něco nesedí? Záznam nahlas přes 🚩 nebo napiš na savelijakub@gmail.com.</p>
+    <button class="btn p" type="button" data-closemodal="guide" style="width:100%;justify-content:center;margin-top:10px">Jasně, jdu na to</button>
+  </div>
+</div>
+
+<div class="modal" id="done" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="sheet">
+    <div class="shead"><h2 id="dTitle">Jsi na mapě! 🎉</h2><button type="button" class="close" data-closemodal="done" aria-label="Zavřít">✕</button></div>
+    <p class="sub">Tohle je tvůj <b>soukromý odkaz</b>. Přes něj svou jízdu kdykoli upravíš nebo smažeš, třeba i z mobilu. Ulož si ho a nikomu ho neposílej.</p>
+    <div class="linkbox"><input id="dLink" readonly aria-label="Soukromý odkaz pro úpravu"><button type="button" class="btn p sm" id="dCopy">📋 Kopírovat</button></div>
+    <a class="btn s sm" id="dMail" href="#" target="_blank" rel="noopener" style="text-decoration:none">✉️ Poslat si odkaz e-mailem</a>
+    <p class="sub" style="margin-top:12px;font-size:13px">V tomhle prohlížeči si tvou jízdu pamatujeme i bez odkazu: stačí tlačítko „✏️ Můj záznam“ nahoře.</p>
+    <button class="btn p" type="button" data-closemodal="done" style="width:100%;justify-content:center;margin-top:6px">Hotovo</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- geography ---------- */
+const K = 200, COS = 0.6455, LON0 = 11.95, LAT0 = 51.15;
+const proj = (lat, lon) => [(lon - LON0) * K * COS, (LAT0 - lat) * K];
+const unproj = (x, y) => ({ lon: x / (K * COS) + LON0, lat: LAT0 - y / K });
+const BORDER = [[12.09,50.25],[12.2,50.32],[12.5,50.4],[12.95,50.42],[13.3,50.58],[13.55,50.71],[13.9,50.79],[14.3,50.88],[14.4,50.98],[14.6,51.05],[14.8,50.87],[15.0,51.02],[15.2,50.98],[15.4,50.8],[15.8,50.75],[16.1,50.65],[16.35,50.66],[16.45,50.58],[16.25,50.4],[16.55,50.2],[16.85,50.2],[17.0,50.42],[17.25,50.34],[17.7,50.32],[17.85,50.04],[18.05,50.05],[18.4,49.98],[18.6,49.85],[18.85,49.52],[18.55,49.49],[18.1,49.3],[18.0,49.05],[17.7,48.87],[17.4,48.81],[17.1,48.75],[16.95,48.62],[16.6,48.78],[16.1,48.75],[15.8,48.9],[15.25,49.0],[14.95,48.85],[14.7,48.58],[14.3,48.56],[13.85,48.77],[13.55,48.97],[13.1,49.25],[12.8,49.35],[12.5,49.7],[12.4,49.97],[12.2,50.1]];
+const CITIES = [
+  ["Praha",50.08,14.43],["Brno",49.19,16.61],["Ostrava",49.83,18.28],["Plzeň",49.75,13.38],["Liberec",50.77,15.06],
+  ["Olomouc",49.59,17.25],["České Budějovice",48.97,14.47],["Hradec Králové",50.21,15.83],["Ústí nad Labem",50.66,14.03],
+  ["Pardubice",50.04,15.78],["Zlín",49.22,17.67],["Jihlava",49.40,15.59],["Karlovy Vary",50.23,12.87],["Tábor",49.41,14.68],
+  ["Kladno",50.15,14.10],["Mladá Boleslav",50.41,14.90],["Opava",49.94,17.90],["Znojmo",48.86,16.05],["Písek",49.31,14.15],
+  ["Teplice",50.64,13.82],["Frýdek-Místek",49.68,18.35],["Třebíč",49.21,15.88],["Kolín",50.03,15.20],["Cheb",50.08,12.37]
+];
+const LABELLED = new Set(["Praha","Brno","Ostrava","Plzeň","Liberec","Olomouc","České Budějovice","Hradec Králové","Ústí nad Labem","Zlín","Jihlava","Karlovy Vary","Tábor"]);
+const DEST = { lat: 50.0925, lon: 14.4497 };
+const hav = (a, b) => { const R=6371, r=Math.PI/180, dLa=(b.lat-a.lat)*r, dLo=(b.lon-a.lon)*r;
+  const h=Math.sin(dLa/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
+const roadKm = p => Math.round(hav(p, DEST) * 1.25);
+const nearestCity = p => CITIES.map(c => ({ n:c[0], d:hav(p,{lat:c[1],lon:c[2]}) })).sort((a,b)=>a.d-b.d)[0];
+const BORDER_XY = BORDER.map(([lo,la]) => proj(la,lo));
+const inCZ = (x,y) => { let ins=false; for (let i=0,j=BORDER_XY.length-1;i<BORDER_XY.length;j=i++){const [xi,yi]=BORDER_XY[i],[xj,yj]=BORDER_XY[j];
+  if(((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi)+xi)) ins=!ins;} return ins; };
+
+/* draw base map */
+const NS = "http://www.w3.org/2000/svg";
+const smooth = pts => { let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i=0;i<pts.length;i++){const p0=pts[(i-1+pts.length)%pts.length],p1=pts[i],p2=pts[(i+1)%pts.length],p3=pts[(i+2)%pts.length];
+    const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6], c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+    d+=` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;} return d+"Z"; };
+const czD = smooth(BORDER_XY);
+$("#czPath").setAttribute("d", czD); $("#czclipPath").setAttribute("d", czD);
+/* ---------- zoomable view ---------- */
+const VB0 = { x: 0, y: 0, w: 900, h: 540 }, MINW = 140;
+const VB = { ...VB0 };
+const zk = () => VB.w / VB0.w;                       // 1 = whole country, smaller = zoomed in
+/* svg units per screen px × size factor: pins, labels and the destination keep the same size on screen at any zoom and width */
+const ps = () => { const w = $("#map").getBoundingClientRect().width || 800; return Math.min(2.6, VB.w / w * (w < 600 ? 0.95 : 1.05)); };
+function renderBase() {
+  const k = ps(), allLabels = zk() < 0.6;
+  let pinsXY = []; try { pinsXY = all().map(r => proj(r.lat, r.lon)); } catch {}
+  const [ddx, ddy] = proj(DEST.lat, DEST.lon);
+  const covered = (x, y) => pinsXY.some(([px, py]) => Math.abs(px - x) < 20 * k && Math.abs(py - y) < 14 * k)
+    || (Math.abs(ddx - x) < 95 * k && y > ddy - 34 * k && y < ddy + 16 * k);   // keep clear of the "Forum Karlín" label
+  $("#cities").innerHTML = CITIES.filter(c => c[0] !== "Praha").map(([n, la, lo]) => { const [x, y] = proj(la, lo);
+    const label = (allLabels || LABELLED.has(n)) && !covered(x, y);
+    return `<g class="city" transform="translate(${x} ${y}) scale(${k})"><circle r="3"/>${label ? `<text x="7" y="4">${n}</text>` : ""}</g>`; }).join("");
+  const [x, y] = proj(DEST.lat, DEST.lon);
+  $("#dest").innerHTML = `<g class="dest" transform="translate(${x} ${y}) scale(${k})"><circle class="pulse" r="14"/><circle class="pulse" r="14" style="animation-delay:-1s"/>
+  <circle r="11" fill="url(#gPink)" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" style="font-size:12px;stroke-width:0">★</text>
+  <text y="-22" text-anchor="middle">Forum Karlín · 16. 12.</text></g>`;
+}
+function applyVB() {
+  VB.w = Math.min(VB0.w, Math.max(MINW, VB.w)); VB.h = VB.w * VB0.h / VB0.w;
+  VB.x = Math.min(VB0.w - VB.w, Math.max(0, VB.x)); VB.y = Math.min(VB0.h - VB.h, Math.max(0, VB.y));
+  const m = $("#map"); m.setAttribute("viewBox", `${VB.x.toFixed(1)} ${VB.y.toFixed(1)} ${VB.w.toFixed(1)} ${VB.h.toFixed(1)}`);
+  const zoomed = VB.w < VB0.w - 0.5; m.classList.toggle("zoomed", zoomed);
+  $("#zOut").disabled = !zoomed; $("#zReset").disabled = !zoomed; $("#zIn").disabled = VB.w <= MINW + 0.5;
+  renderBase(); renderMap(); if ($("#modal").classList.contains("on") || picking) drawTemp();
+}
+const toSvg = (cx, cy) => { const r = $("#map").getBoundingClientRect();
+  return { x: VB.x + (cx - r.left) / r.width * VB.w, y: VB.y + (cy - r.top) / r.height * VB.h }; };
+function zoomAt(factor, sx, sy) {         // sx, sy in svg coords stay fixed on screen
+  const nw = Math.min(VB0.w, Math.max(MINW, VB.w / factor)), q = nw / VB.w;
+  VB.x = sx - (sx - VB.x) * q; VB.y = sy - (sy - VB.y) * q; VB.w = nw; applyVB();
+}
+function zoomTo(x, y, w) { VB.w = w; VB.h = w * VB0.h / VB0.w; VB.x = x - VB.w / 2; VB.y = y - VB.h / 2; applyVB(); }
+
+
+const CITY_SEL = $("#fCity");
+CITIES.slice().sort((a,b)=>a[0].localeCompare(b[0],"cs")).forEach(([n]) => { const o=document.createElement("option"); o.value=n; o.textContent=n; CITY_SEL.appendChild(o); });
+
+/* ---------- data ---------- */
+/* CO₂ factors, kg per km (estimates; see the "Jak počítáme" dialog for sources) */
+const AVG_CAR = 0.15;      // typical car on Czech roads in real traffic (new cars rated ~133 g/km; real traffic and older fleet run higher)
+const KWH_KM = 0.18;       // EV highway consumption, kWh per km
+const GRID = 0.45;         // kg CO₂ per kWh, Czech electricity consumption factor 2025 (MPO)
+const FUELS = [["ev","⚡","Elektro", KWH_KM * GRID],["phev","🔌","Plug-in hybrid",0.12],["hev","🌿","Hybrid",0.115],["gas","🟢","LPG / CNG",0.13],["ice","⛽","Benzín / nafta",AVG_CAR]];
+const FUEL = Object.fromEntries(FUELS.map(([k,e,l,f]) => [k, { e, l, f }]));
+const TAGS = ["AI","Robotika","Longevity","Byznys","Sport","Auta & EV","Zdraví","Design"];
+/* AI teams: product names only (no logos), alphabetical, nobody highlighted. "analog" excludes the rest. */
+const AI = [["chatgpt","ChatGPT"],["claude","Claude"],["copilot","Copilot"],["gemini","Gemini"],["grok","Grok"],["mistral","Mistral"],["perplexity","Perplexity"],["local","Vlastní / lokální model"],["analog","Jsem analog 🧘"]];
+const AI_L = Object.fromEntries(AI);
+const teamName = k => k === "analog" ? "Tým Analog 🧘" : k === "local" ? "Tým Lokální modely" : "Tým " + AI_L[k];
+const MOODS = [["optimist","🚀","AI-optimista"],["realist","🧐","Opatrný realista"],["skeptic","🤨","Zdravý skeptik"],["accel","⚡","Akcelerátor"],["inbox","📬","Hlavně ať mi uklidí maily"]];
+const MOOD = Object.fromEntries(MOODS.map(([k,e,l]) => [k, { e, l }]));
+const lc = l => /^AI/.test(l) ? l : l[0].toLowerCase() + l.slice(1);
+function matchLine(me, r) {           // fun pairing line relative to the viewer's own entry
+  if (!me || me.id === r.id) return null;
+  const same = me.ai.filter(k => r.ai.includes(k) && k !== "analog");
+  const hype = m => m === "optimist" || m === "accel";
+  if (me.ai.includes("analog") && r.ai.includes("analog")) return { t: "🧘 Dva analogové v jednom autě. Mobily do kufru!" };
+  if ((me.ai.includes("analog") && r.mood === "accel") || (r.ai.includes("analog") && me.mood === "accel")) return { t: "🔥 Analog vs. akcelerátor: tahle cesta uteče", hot: true };
+  if (me.mood && r.mood && ((hype(me.mood) && r.mood === "skeptic") || (hype(r.mood) && me.mood === "skeptic"))) return { t: `🔥 Debata zaručena: ${lc(MOOD[me.mood].l)} + ${lc(MOOD[r.mood].l)}`, hot: true };
+  if (same.length) return { t: `🤝 Stejný tým: ${same.map(k => AI_L[k]).join(", ")}${me.mood && me.mood === r.mood ? " a stejná nálada" : ""}` };
+  if (me.mood && me.mood === r.mood) return { t: `🎯 Stejná AI nálada: ${MOOD[r.mood].l}` };
+  if (me.ai.length && r.ai.length && !me.ai.includes("analog") && !r.ai.includes("analog")) return { t: `⚔️ Jiný tým (${AI_L[r.ai[0]]}). Cestou si porovnáte prompty`, hot: true };
+  return null;
+}
+const TYPE = {
+  driver:{ e:"🚗", l:"Nabízí místa" }, passenger:{ e:"🙋", l:"Hledá odvoz" }, meetup:{ e:"☕", l:"Sraz předem" }
+};
+/* ---------- live backend (Supabase, public RPC API only) ---------- */
+const SB_URL = "https://bxcyhudmahlcgxxisdoy.supabase.co";
+const SB_KEY = "sb_publishable_UHhkPaAl3Jrxt2-2VFVmmg_z6gZOF8H";
+async function rpc(fn, args) {
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: "POST",
+    headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+  const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch {}
+  if (!r.ok) { const e = new Error((j && j.message) || ("HTTP " + r.status)); e.code = (j && j.message) || ("http_" + r.status); throw e; }
+  return j;
+}
+const LS_MINE = "ffs-mine-v1";
+const loadMine = () => { try { return JSON.parse(localStorage.getItem(LS_MINE) || "[]").filter(m => m && m.id && m.token); } catch { return []; } };
+const saveMine = arr => { try { localStorage.setItem(LS_MINE, JSON.stringify(arr)); } catch {} };
+const mineToken = id => (loadMine().find(m => m.id === id) || {}).token || null;
+const rememberMine = (id, token) => saveMine(loadMine().filter(m => m.id !== id).concat([{ id, token }]));
+const forgetMine = id => saveMine(loadMine().filter(m => m.id !== id));
+const editLink = (id, token) => location.origin + location.pathname + "#upravit=" + id + "." + token;
+/* Provozovatel (správce údajů) — před ostrým spuštěním doplň jméno a e-mail */
+const OPERATOR = "Jakub, fanoušek z Budějovic (savelijakub@gmail.com)";
+const SUMMIT_END = new Date("2026-12-17T00:00:00+01:00");
+const isOver = () => new Date() >= SUMMIT_END;
+
+const S = { rides: [], loaded: false, filter: "all", q: "", hl: null, team: "", revealed: new Set(), contacts: {} };
+const isOwnerView = false, reports = {};
+
+const clean = (r, extra) => {
+  const lat = Number(r.lat), lon = Number(r.lon);
+  if (!isFinite(lat) || !isFinite(lon) || lat < 47 || lat > 52.5 || lon < 10 || lon > 20) return null;
+  return { id: String(r.id||""), type: TYPE[r.type] ? r.type : "driver", name: String(r.name||"Anonym").slice(0,40),
+    city: String(r.city||"").slice(0,60), spot: String(r.spot||"").slice(0,60), lat, lon,
+    date: /^\d{4}-\d{2}-\d{2}$/.test(r.date) ? r.date : "2026-12-16", time: /^\d{2}:\d{2}$/.test(r.time) ? r.time : "",
+    seats: Math.max(0, Math.min(8, parseInt(r.seats)||0)), contacts: S.contacts[r.id] || cleanContacts(r),
+    kinds: Array.isArray(r.contact_kinds) ? r.contact_kinds.filter(k => ['email','phone','instagram','linkedin'].includes(k)) : [],
+    tags: Array.isArray(r.tags) ? r.tags.filter(t => TAGS.includes(t)).slice(0,8) : [],
+    ai: (a => a.includes("analog") ? ["analog"] : a)(Array.isArray(r.ai) ? [...new Set(r.ai.filter(k => AI_L[k]))].slice(0,9) : []),
+    mood: MOOD[r.mood] ? r.mood : "",
+    fuel: FUEL[r.fuel] ? r.fuel : "",
+    note: String(r.note||"").slice(0,240), createdAt: Number(r.createdAt)||0, ...extra };
+};
+const all = () => isOver() ? [] : S.rides.map(r => clean(r, { _mine: !!mineToken(r.id) })).filter(Boolean);
+const mine = () => all().find(r => r._mine) || null;
+
+/* ---------- helpers ---------- */
+const plural = (n, a, b, c) => n === 1 ? a : (n >= 2 && n <= 4 ? b : c);
+const fmtDate = (d, t) => { const dt = new Date(d + "T" + (t || "12:00"));
+  const day = dt.toLocaleDateString("cs-CZ", { weekday: "short", day: "numeric", month: "numeric" });
+  return day + (t ? " v " + t : ""); };
+const CKEYS = [
+  ["email","✉️","E-mail"],["phone","📞","Telefon"],["instagram","📸","Instagram"],["linkedin","💼","LinkedIn"]];
+const normIg = v => String(v||"").trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/^@/,"").replace(/[/?#].*$/,"").slice(0,30);
+const normLi = v => { const t = String(v||"").trim(); if (!t) return "";
+  const m = t.match(/linkedin\.com\/(in|company)\/([^/?#\s]+)/i); return m ? m[1].toLowerCase()+"/"+m[2] : "in/"+t.replace(/^@/,"").replace(/\s+/g,"-"); };
+function cleanContacts(r) {
+  const c = (r.contacts && typeof r.contacts === "object") ? r.contacts : {};
+  const out = {
+    email: String(c.email||"").trim().slice(0,80),
+    phone: String(c.phone||"").replace(/[^\d+ ]/g,"").trim().slice(0,20),
+    instagram: normIg(c.instagram),
+    linkedin: c.linkedin ? normLi(c.linkedin) : ""
+  };
+  if (!Object.values(out).some(Boolean) && r.contact) { // older entries had one free-text field
+    const s = String(r.contact).trim();
+    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s)) out.email = s;
+    else if (/^\+?[\d ]{6,}$/.test(s)) out.phone = s;
+    else if (/linkedin\.com/i.test(s)) out.linkedin = normLi(s);
+    else out.instagram = normIg(s);
+  }
+  if (out.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(out.email)) out.email = "";
+  if (!/^[\w.]{1,30}$/.test(out.instagram)) out.instagram = "";
+  if (out.linkedin && !/^(in|company)\/[\w\-%.À-ž]{1,100}$/i.test(out.linkedin)) out.linkedin = "";
+  return out;
+}
+const cShow = (k, v) => k === "instagram" ? "@" + v : k === "linkedin" ? "linkedin.com/" + v : v;
+const cHref = (k, v) => k === "email" ? "mailto:" + v : k === "phone" ? "tel:" + v.replace(/ /g,"")
+  : k === "instagram" ? "https://instagram.com/" + v : "https://www.linkedin.com/" + v;
+const cOpen = { email:"Napsat", phone:"Zavolat", instagram:"Otevřít", linkedin:"Otevřít" };
+const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), 2600); };
+const seatText = r => r.type === "driver" ? `${r.seats} ${plural(r.seats,"volné místo","volná místa","volných míst")}`
+  : r.type === "passenger" ? `${r.seats||1} ${plural(r.seats||1,"osoba","osoby","osob")}` : `až ${r.seats} lidí`;
+
+/* jitter pins so overlapping ones stay tappable */
+function layout(list, z = 1) {
+  const placed = [];
+  return list.map(r => { let [x, y] = proj(r.lat, r.lon); let k = 0;
+    while (placed.some(p => Math.hypot(p[0]-x, p[1]-y) < 22 * z) && k < 12) { const a = k * 2.4; x += Math.cos(a) * 14 * z; y += Math.sin(a) * 14 * z; k++; }
+    placed.push([x, y]); return { r, x, y }; });
+}
+
+/* ---------- render ---------- */
+function renderMap(list) {
+  list = list || all();
+  const k = ps();
+  const [dx, dy] = proj(DEST.lat, DEST.lon);
+  const pos = layout(list, k);
+  $("#routes").innerHTML = pos.map(({ r, x, y }) => {
+    const mx = (x + dx) / 2, my = (y + dy) / 2 - Math.min(80, Math.hypot(x - dx, y - dy) * 0.25);
+    return `<path class="route ${r.type}${S.hl===r.id?" hl":""}" d="M${x},${y} Q${mx},${my} ${dx},${dy}"/>`; }).join("");
+  const col = { driver: "#35f2ff", passenger: "#ff3df0", meetup: "#ffd23d" };
+  $("#pins").innerHTML = pos.map(({ r, x, y }) =>
+    `<g class="pin${S.hl===r.id?" hl":""}" data-id="${esc(r.id)}" tabindex="0" role="button" aria-label="${esc(r.name)}, ${esc(r.city)}">
+      <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})"><circle class="halo" r="20" fill="${col[r.type]}"/>
+      <circle class="ring" r="13" fill="#0b0b24" stroke="${col[r.type]}" stroke-width="2.5"/>
+      <text y="5" text-anchor="middle">${TYPE[r.type].e}</text></g></g>`).join("");
+
+}
+function render() {
+  const list = all();
+  renderBase(); renderMap(list);
+  $("#ended").classList.toggle("on", isOver());
+  const me = list.find(r => r._mine);
+  $("#myBtn").style.display = me ? "inline-flex" : "none";
+  $("#myBtn").dataset.edit = me ? me.id : "";
+  // stats
+  const drivers = list.filter(r => r.type === "driver");
+  const seats = drivers.reduce((s, r) => s + r.seats, 0);
+  const km = drivers.reduce((s, r) => s + roadKm(r) * 2 * r.seats, 0);
+  $("#sDrivers").textContent = drivers.length;
+  $("#sSeats").textContent = seats;
+  $("#sKm").textContent = km.toLocaleString("cs-CZ");
+  $("#sCo2").textContent = Math.round(km * AVG_CAR).toLocaleString("cs-CZ");
+
+  renderBattle(list);
+  // list
+  const q = S.q.trim().toLowerCase();
+  const shown = list.filter(r => (S.filter === "all" || r.type === S.filter) && (!S.team || r.ai.includes(S.team)) &&
+    (!q || [r.name, r.city, r.spot, r.note, r.tags.join(" "), r.ai.map(k => AI_L[k]).join(" "), r.mood ? MOOD[r.mood].l : ""].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => (b._mine?1:0) - (a._mine?1:0) || (a.date + a.time).localeCompare(b.date + b.time));
+  $("#list").innerHTML = shown.length ? shown.map(card).join("") :
+    `<div class="empty"><img src="img/jarmil.webp" alt="" class="emimg">
+     <b>${list.length ? "Nic takového tu zatím není." : "Mapa je zatím prázdná."}</b><br>Jarmil říká: buď první, kdo zapíchne špendlík. Míč už točí.</div>`;
+}
+function card(r) {
+  const km = roadKm(r);
+  return `<article class="ride${S.hl===r.id?" hl":""}" id="ride-${esc(r.id)}">
+    <div class="row"><div class="av ${r.type}">${TYPE[r.type].e}</div><div style="min-width:0;flex:1">
+      <h3>${esc(r.name)}</h3>
+      <div class="meta">${TYPE[r.type].l} · ${esc(r.city)}${r.spot ? " – " + esc(r.spot) : ""}<br>${r.type==="meetup"?"Sraz":"Odjezd"} ${esc(fmtDate(r.date, r.time))}${r.type!=="meetup" && km>15 ? ` · ≈ ${km} km do Karlína` : ""}</div>
+      <span class="pill seat">${seatText(r)}</span>${fuelPills(r)}${r._demo?'<span class="pill demo">ukázka</span>':""}${r._mine?'<span class="pill mine">moje</span>':""}${isOwnerView && reports[r.id] ? `<span class="pill rep">🚩 ${reports[r.id].length}× nahlášeno</span>` : ""}
+      ${r.tags.map(t => `<span class="pill tag">#${esc(t)}</span>`).join("")}
+      ${aiPills(r)}
+      ${(m => m ? `<div><span class="match${m.hot ? " hot" : ""}">${esc(m.t)}</span></div>` : "")(matchLine(all().find(x => x._mine), r))}
+      <div class="meta" style="margin-top:6px" aria-label="Dostupné kontakty">${CKEYS.filter(([k]) => r.kinds.includes(k)).map(([, ic]) => ic).join(" ")}</div>
+    </div></div>
+    ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}
+    <div class="actions">
+      ${r._mine ? `<button class="btn p sm" data-edit="${esc(r.id)}">✏️ Upravit</button>` :
+        `<button class="btn p sm" data-reveal="${esc(r.id)}">${r.type==="driver"?"🙌 Chci se svézt":r.type==="passenger"?"🚗 Svezu tě":"👋 Přidám se"}</button>`}
+      <button class="btn s sm" data-show="${esc(r.id)}">📍 Na mapě</button>
+      ${!r._mine && !r._demo ? `<button class="btn s sm" data-report="${esc(r.id)}" aria-label="Nahlásit záznam" title="Nahlásit">🚩</button>` : ""}
+      ${isOwnerView && !r._mine && !r._demo && !r._local ? `<button class="btn s sm" data-moddel="${esc(r.id)}" title="Smazat (moderace)">🗑 Smazat</button>` : ""}
+    </div>
+    <div class="contact${S.revealed.has(r.id) ? " on" : ""}" id="c-${esc(r.id)}">${S.revealed.has(r.id) ? contactHTML(r) : ""}</div>
+  </article>`;
+}
+function fuelPills(r) {
+  if (r.type !== "driver") return "";
+  const f = FUEL[r.fuel], km = roadKm(r);
+  const per = km * (f ? f.f : AVG_CAR) / (r.seats + 1);
+  return (f ? `<span class="pill fuel">${f.e} ${f.l}</span>` : "") +
+    (km > 15 ? `<span class="pill co2" title="Odhad pro cestu tam, když se auto zaplní">≈ ${per < 10 ? per.toFixed(1).replace(".", ",") : Math.round(per)} kg CO₂ na osobu</span>` : "");
+}
+function aiPills(r) {
+  return r.ai.map(k => `<span class="pill ai">${k === "analog" ? "🧘 Analog" : "🤖 " + esc(AI_L[k])}</span>`).join("") +
+    (r.mood ? `<span class="pill mood">${MOOD[r.mood].e} ${esc(MOOD[r.mood].l)}</span>` : "");
+}
+function renderBattle(list) {
+  const cnt = {}, seats = {};
+  list.forEach(r => r.ai.forEach(k => { cnt[k] = (cnt[k] || 0) + 1; if (r.type === "driver") seats[k] = (seats[k] || 0) + r.seats; }));
+  const rows = AI.map(([k]) => k).filter(k => cnt[k]).sort((a, b) => cnt[b] - cnt[a] || (seats[b]||0) - (seats[a]||0) || AI_L[a].localeCompare(AI_L[b], "cs"));
+  const max = Math.max(1, ...rows.map(k => cnt[k]));
+  const LIMIT = 5, vis = S.allTeams ? rows : rows.slice(0, LIMIT);
+  $("#bars").innerHTML = rows.length ? vis.map(k => `<div class="bar"><span class="bn">${esc(teamName(k))}</span>
+      <span class="bc">${cnt[k]} ${plural(cnt[k], "člověk", "lidé", "lidí")}${seats[k] ? ` · ${seats[k]} ${plural(seats[k], "místo", "místa", "míst")}` : ""}</span>
+      <span class="bt"><i style="width:${Math.round(cnt[k] / max * 100)}%"></i></span></div>`).join("")
+      + (rows.length > LIMIT ? `<button class="linkbtn bmore" id="bmore">${S.allTeams ? "Ukázat méně" : `Ukázat všechny týmy (${rows.length})`}</button>` : "")
+    : `<div class="bempty">Zatím se nikdo nepřihlásil k žádnému týmu. Vyber si svůj AI tým při přidání jízdy.</div>`;
+  const lead = rows.length > 1 && cnt[rows[0]] > cnt[rows[1]] ? `Zatím vede ${teamName(rows[0])}` : rows.length > 1 ? "Zatím je to vyrovnané" : "kolik lidí z kterého týmu jede do Karlína";
+  $("#bsub").textContent = lead;
+  const tf = $("#teamFilter"), cur = tf.value;
+  if (tf.options.length === 1) AI.forEach(([k, l]) => { const o = document.createElement("option"); o.value = k; o.textContent = k === "analog" ? "🧘 Analog" : "🤖 " + l; tf.appendChild(o); });
+  tf.value = cur;
+}
+function contactHTML(r) {
+  if (!S.contacts[r.id]) return `<span style="color:var(--muted)">Načítám kontakt…</span>`;
+  const items = CKEYS.filter(([k]) => r.contacts[k]);
+  if (!items.length) return `<span style="color:var(--muted)">Kontakt zatím chybí.</span>`;
+  return `<div style="color:var(--muted);font-size:12px;margin-bottom:8px">Ozvi se napřímo:</div><div class="clist">` +
+    items.map(([k, ic, lb]) => { const v = r.contacts[k], show = cShow(k, v);
+      return `<div class="citem"><span class="lbl">${lb}</span><span>${ic}</span><b>${esc(show)}</b>
+        ${r._demo ? `<span class="pill demo">smyšlený kontakt</span>` : `<a class="btn p sm" href="${esc(cHref(k, v))}" target="_blank" rel="noopener">${cOpen[k]}</a>
+        <button class="btn s sm" data-copy="${esc(show)}" aria-label="Zkopírovat ${lb}">📋</button>`}</div>`; }).join("") + `</div>`;
+}
+/* ---------- interactions ---------- */
+function focusRide(id, fromMap) {
+  S.hl = id; render();
+  const r = all().find(x => x.id === id); if (!r) return;
+  if (fromMap) {
+    $("#popBody").innerHTML = `<div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><div class="av ${r.type}">${TYPE[r.type].e}</div>
+      <div><b>${esc(r.name)}</b><div class="meta" style="margin:0">${esc(r.city)} · ${esc(fmtDate(r.date,r.time))}</div></div></div>
+      <span class="pill seat">${seatText(r)}</span>${aiPills(r)}${(m => m ? `<div><span class="match${m.hot ? " hot" : ""}">${esc(m.t)}</span></div>` : "")(matchLine(all().find(x => x._mine), r))}${r.note?`<p class="note" style="font-size:13px">${esc(r.note)}</p>`:""}
+      <div class="actions"><button class="btn p sm" data-jump="${esc(r.id)}">Detail a kontakt ↓</button></div>`;
+    $("#popup").classList.add("on"); $("#mapmsg").style.display = "none";
+  } else {
+    const [px, py] = proj(r.lat, r.lon); zoomTo(px, py, Math.min(VB.w, 320));
+    $("#mapbox").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+$("#pins").addEventListener("click", e => { const g = e.target.closest(".pin"); if (g) { e.stopPropagation(); focusRide(g.dataset.id, true); } });
+$("#pins").addEventListener("keydown", e => { if (e.key === "Enter") { const g = e.target.closest(".pin"); if (g) focusRide(g.dataset.id, true); } });
+$("#popX").onclick = () => closePopup();
+
+document.addEventListener("pointerdown", e => { if ($("#popup").classList.contains("on") && !e.target.closest("#popup,.pin,.modal")) closePopup(); });
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-reveal],[data-show],[data-copy],[data-jump],[data-edit],[data-open],[data-legal],[data-closemodal],[data-report],[data-moddel],[data-howcalc],[data-guide]"); if (!t) return;
+  if (t.dataset.howcalc) { openModal("howcalc"); return; }
+  if (t.dataset.guide) { openModal("guide"); return; }
+  if (t.dataset.legal) { e.preventDefault(); openModal("legal"); return; }
+  if (t.dataset.closemodal) { closeModal(t.dataset.closemodal); return; }
+  if (t.dataset.report) { openReport(t.dataset.report); return; }
+  if (t.dataset.moddel) { modDelete(t.dataset.moddel); return; }
+  if (t.dataset.reveal) revealContact(t.dataset.reveal);
+  if (t.dataset.show) focusRide(t.dataset.show, false);
+  if (t.dataset.jump) { closePopup(); const el = document.getElementById("ride-" + t.dataset.jump); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); if (!S.revealed.has(t.dataset.jump)) revealContact(t.dataset.jump); } }
+  if (t.dataset.copy) { const v = t.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast("Zkopírováno. Tak hurá psát! ✍️"), () => toast("Kopírování nejde, opiš si to: " + v)); }
+  if (t.dataset.edit) openEdit(t.dataset.edit);
+  if (t.dataset.open) openForm(t.dataset.open);
+});
+$("#filters").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return;
+  document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); S.filter = c.dataset.f; render(); });
+$("#search").addEventListener("input", e => { S.q = e.target.value; render(); });
+async function revealContact(id) {
+  if (S.revealed.has(id)) { S.revealed.delete(id); render(); return; }
+  S.revealed.add(id); render();
+  if (S.contacts[id]) return;
+  try {
+    const c = await rpc("get_contact", { p_id: id });
+    S.contacts[id] = cleanContacts({ contacts: c || {} });
+  } catch (e) {
+    S.revealed.delete(id);
+    toast(e.code === "rate_limited" ? "Moc kontaktů za krátkou dobu. Zkus to za chvíli." : "Kontakt se nepodařilo načíst. Zkus to znovu.");
+  }
+  render();
+}
+$("#bars").addEventListener("click", e => { if (e.target.id === "bmore") { S.allTeams = !S.allTeams; render(); } });
+$("#teamFilter").addEventListener("change", e => { S.team = e.target.value; render(); });
+
+/* ---------- map gestures: pinch / drag / Ctrl+wheel / double-tap / buttons ---------- */
+(() => {
+  const svg = $("#map"), pts = new Map(); let start = null, dragged = false, hintT;
+  const hint = () => { $("#zhint").classList.add("on"); clearTimeout(hintT); hintT = setTimeout(() => $("#zhint").classList.remove("on"), 1600); };
+  const mid = () => { const a = [...pts.values()]; return { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2, d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) }; };
+  svg.addEventListener("pointerdown", e => {
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) { dragged = false; start = { x: e.clientX, y: e.clientY, vb: { ...VB } }; }
+    if (pts.size === 2) { const m = mid(); start = { pinch: true, d: m.d, vb: { ...VB }, p: toSvg(m.x, m.y) }; }
+  });
+  svg.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId) || !start) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const r = svg.getBoundingClientRect();
+    if (start.pinch && pts.size === 2) {
+      const m = mid(); const nw = Math.min(VB0.w, Math.max(MINW, start.vb.w * start.d / Math.max(20, m.d)));
+      VB.w = nw; VB.h = nw * VB0.h / VB0.w;
+      VB.x = start.p.x - (m.x - r.left) / r.width * VB.w; VB.y = start.p.y - (m.y - r.top) / r.height * VB.h;
+      dragged = true; applyVB(); e.preventDefault(); return;
+    }
+    if (!start.pinch && start.vb.w < VB0.w - 0.5) {
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (!dragged && Math.hypot(dx, dy) < 6) return;
+      dragged = true; svg.classList.add("dragging");
+      VB.x = start.vb.x - dx / r.width * VB.w; VB.y = start.vb.y - dy / r.height * VB.h; applyVB();
+    }
+  });
+  const end = e => { pts.delete(e.pointerId); svg.classList.remove("dragging");
+    if (pts.size === 1) { const [p] = pts.values(); start = { x: p.x, y: p.y, vb: { ...VB } }; } else if (!pts.size) start = null; };
+  ["pointerup", "pointercancel", "pointerleave"].forEach(t => svg.addEventListener(t, end));
+  svg.addEventListener("click", e => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
+  svg.addEventListener("wheel", e => {
+    if (!(e.ctrlKey || e.metaKey)) { hint(); return; }
+    e.preventDefault(); const p = toSvg(e.clientX, e.clientY); zoomAt(Math.exp(-e.deltaY * 0.01), p.x, p.y);
+  }, { passive: false });
+  // Safari trackpad pinch
+  let g0 = null;
+  svg.addEventListener("gesturestart", e => { e.preventDefault(); g0 = { w: VB.w, p: toSvg(e.clientX, e.clientY) }; });
+  svg.addEventListener("gesturechange", e => { if (!g0) return; e.preventDefault(); const f = (g0.w / e.scale) ; zoomAt(VB.w / f, g0.p.x, g0.p.y); });
+  svg.addEventListener("gestureend", () => { g0 = null; });
+  svg.addEventListener("dblclick", e => { if (picking) return; e.preventDefault(); const p = toSvg(e.clientX, e.clientY); zoomAt(2, p.x, p.y); });
+  const c = () => ({ x: VB.x + VB.w / 2, y: VB.y + VB.h / 2 });
+  $("#zIn").onclick = () => { const p = c(); zoomAt(1.6, p.x, p.y); };
+  $("#zOut").onclick = () => { const p = c(); zoomAt(1 / 1.6, p.x, p.y); };
+  $("#zReset").onclick = () => { Object.assign(VB, VB0); applyVB(); };
+})();
+
+/* the Jarmil hint on the map disappears after a while or on first touch, so it doesn't cover pins */
+(() => { const m = $("#mapmsg"); const hide = () => m.classList.add("gone");
+  setTimeout(hide, 6000); $("#map").addEventListener("pointerdown", hide, { once: true }); })();
+
+/* rotating jokes */
+const LINES = [
+  ["Jarmil · robot č. 00","Píp! Spolujízda je networking ještě před networkingem."],
+  ["Jarmil · robot č. 00","Moje modely spočítaly, že ve čtyřech je cesta 4× zábavnější."],
+  ["Jarmil · robot č. 00","Prázdné sedadlo je nevyužitý networkingový slot."],
+  ["Jarmil · robot č. 00","Já nahrávám míče, ty nahrávej spolujízdy."],
+  ["Jarmil · robot č. 00","Baterku mám na 100 %. A ty máš volné místo v autě?"],
+  ["Jarmil · robot č. 00","Volné místo v autě je jako volný hráč pod košem. Přihraj!"]
+];
+let li = 0; setInterval(() => { const b = $("#bubble"); b.style.opacity = 0;
+  setTimeout(() => { li = (li + 1) % LINES.length; b.innerHTML = `<small>${LINES[li][0]}</small>${LINES[li][1]}`; b.style.opacity = 1; }, 350); }, 5200);
+
+/* keep the bubble as tall as its longest line, so nothing jumps when lines rotate */
+function fitBubble() {
+  const bub = $("#bubble"); if (!bub) return;
+  const probe = bub.cloneNode(true); probe.removeAttribute("id");
+  Object.assign(probe.style, { visibility: "hidden", position: "absolute", minHeight: "0", width: bub.offsetWidth + "px", transition: "none" });
+  bub.parentNode.appendChild(probe);
+  let hMax = 0; LINES.forEach(([who, txt]) => { probe.innerHTML = `<small>${who}</small>${txt}`; hMax = Math.max(hMax, probe.offsetHeight); });
+  probe.remove(); bub.style.minHeight = hMax + "px";
+}
+addEventListener("resize", () => { $("#bubble").style.minHeight = ""; fitBubble(); });
+fitBubble();
+
+/* countdown */
+(() => { const d = Math.max(0, Math.ceil((new Date("2026-12-16T00:00:00+01:00") - new Date()) / 864e5));
+  $("#days").textContent = d; $("#daysWord").textContent = plural(d, "den", "dny", "dní"); $("#daysVerb").textContent = "do summitu " + (d >= 2 && d <= 4 ? "zbývají" : "zbývá"); })();
+
+
+/* ---------- foldables (Viewport Segments API, JS side) ---------- */
+function applySegments() {
+  const root = document.documentElement;
+  let segs = null;
+  try { segs = (window.viewport && window.viewport.segments) || (window.getWindowSegments && window.getWindowSegments()) || null; } catch {}
+  root.classList.remove("seg-h", "seg-v");
+  if (!segs || segs.length !== 2) return;
+  const [a, b] = segs;
+  if (Math.abs(a.top - b.top) < 2) { // side by side
+    root.classList.add("seg-h");
+    root.style.setProperty("--seg0", (a.width - 24) + "px");
+    root.style.setProperty("--seg1", (b.width - 24) + "px");
+    root.style.setProperty("--seggap", (b.left - a.right + 24) + "px");
+  } else {
+    root.classList.add("seg-v");
+    root.style.setProperty("--segtop", a.height + "px");
+  }
+}
+applySegments();
+addEventListener("resize", applySegments);
+addEventListener("resize", () => applyVB());
+try { navigator.devicePosture && navigator.devicePosture.addEventListener("change", applySegments); } catch {}
+
+/* ---------- form ---------- */
+$("#tagBox").innerHTML = TAGS.map((t, i) => `<input type="checkbox" id="tg${i}" value="${t}"><label for="tg${i}">#${t}</label>`).join("");
+$("#fuelChips").innerHTML = FUELS.map(([k, e, l]) => `<input type="checkbox" id="fu-${k}" value="${k}"><label for="fu-${k}">${e} ${l}</label>`).join("");
+$("#fuelChips").addEventListener("change", e => { const t = e.target; if (t.checked) document.querySelectorAll("#fuelChips input").forEach(i => { if (i !== t) i.checked = false; }); });
+$("#aiBox").innerHTML = AI.map(([k, l]) => `<input type="checkbox" id="ai-${k}" value="${k}"><label for="ai-${k}">${k === "analog" ? l : "🤖 " + l}</label>`).join("");
+$("#moodBox").innerHTML = MOODS.map(([k, e, l]) => `<input type="checkbox" id="md-${k}" value="${k}"><label for="md-${k}">${e} ${l}</label>`).join("");
+$("#aiBox").addEventListener("change", e => { const t = e.target; if (!t.checked) return;
+  document.querySelectorAll("#aiBox input").forEach(i => { if (i !== t && (t.value === "analog" || i.value === "analog")) i.checked = false; }); });
+$("#moodBox").addEventListener("change", e => { const t = e.target; if (t.checked) document.querySelectorAll("#moodBox input").forEach(i => { if (i !== t) i.checked = false; }); });
+let F = { lat: null, lon: null, seats: 3, editId: null };
+const typeVal = () => document.querySelector('input[name="type"]:checked').value;
+function syncType() {
+  const t = typeVal();
+  $("#seatsLbl").textContent = t === "driver" ? "Kolik lidí můžeš vzít" : t === "passenger" ? "Kolik vás potřebuje odvézt" : "Kolik lidí se vejde na sraz";
+  $("#fuelBox").style.display = t === "driver" ? "" : "none";
+  $("#fTimeLbl").textContent = t === "meetup" ? "Čas srazu" : "Čas odjezdu";
+  $("#fSub").textContent = t === "driver" ? "Motor startuje. Vyplň pár údajů a za minutu budeš na mapě."
+    : t === "passenger" ? "Jarmil ti pomůže najít parťáka. Napiš, odkud a kdy bys rád vyrazil."
+    : "Srazy jsou nejlepší. Klidně den předem, klidně kafe cestou.";
+}
+document.querySelectorAll('input[name="type"]').forEach(i => i.addEventListener("change", syncType));
+const setSeats = n => { F.seats = Math.max(1, Math.min(8, n)); $("#seats").textContent = F.seats; };
+$("#sMinus").onclick = () => setSeats(F.seats - 1);
+$("#sPlus").onclick = () => setSeats(F.seats + 1);
+CITY_SEL.addEventListener("change", () => { const c = CITIES.find(c => c[0] === CITY_SEL.value);
+  if (c) { F.lat = c[1]; F.lon = c[2]; $("#picked").textContent = "✓ " + c[0]; drawTemp(); } });
+
+async function openEdit(id, token) {
+  token = token || mineToken(id);
+  if (!token) { toast("K úpravě je potřeba tvůj soukromý odkaz."); return; }
+  let d;
+  try { d = await rpc("get_ride_for_edit", { p_id: id, p_token: token }); }
+  catch (e) {
+    if (e.code === "bad_token") { forgetMine(id); render(); toast("Odkaz pro úpravu už neplatí. Jízda byla smazána nebo je odkaz špatně zkopírovaný."); }
+    else toast("Jízdu se nepodařilo načíst. Zkus to znovu.");
+    return;
+  }
+  if (!d) { forgetMine(id); render(); toast("Tahle jízda už neexistuje."); return; }
+  rememberMine(id, token);
+  const m = clean(d, {}); m.contacts = cleanContacts(d); m.id = id;
+  openForm(null, m, token);
+}
+function openForm(type, m, token) {
+  if (!m && !type) { const me = mine(); if (me) return openEdit(me.id); }
+  m = m || null;
+  F = { lat: m?.lat ?? null, lon: m?.lon ?? null, seats: m?.seats || 3, editId: m ? m.id : null, token: token || null, openedAt: Date.now() };
+  $("#form").reset();
+  document.getElementById({ driver: "tD", passenger: "tP", meetup: "tM" }[m?.type || type || "driver"]).checked = true;
+  if (m) {
+    $("#fName").value = m.name; $("#fSpot").value = m.spot; $("#fDate").value = m.date; $("#fTime").value = m.time;
+    $("#cEmail").value = m.contacts.email; $("#cPhone").value = m.contacts.phone;
+    $("#cIg").value = m.contacts.instagram ? "@" + m.contacts.instagram : ""; $("#cLi").value = m.contacts.linkedin ? "linkedin.com/" + m.contacts.linkedin : "";
+    $("#fNote").value = m.note; $("#fConsent").checked = true;
+    CITY_SEL.value = CITIES.some(c => c[0] === m.city) ? m.city : "";
+    $("#picked").textContent = "✓ " + m.city;
+    document.querySelectorAll("#tagBox input").forEach(i => i.checked = m.tags.includes(i.value));
+    document.querySelectorAll("#aiBox input").forEach(i => i.checked = m.ai.includes(i.value));
+    document.querySelectorAll("#moodBox input").forEach(i => i.checked = m.mood === i.value);
+    document.querySelectorAll("#fuelChips input").forEach(i => i.checked = m.fuel === i.value);
+    $("#moreBox").open = !!(m.tags.length || m.ai.length || m.mood);
+  } else {
+    $("#picked").textContent = "";
+  }
+  $("#fTitle").textContent = m ? "Upravit můj záznam" : "Přidej se na mapu";
+  $("#delMine").style.display = m ? "inline-flex" : "none";
+  setSeats(F.seats); syncType(); $("#err").textContent = "";
+  $("#modal").classList.add("on"); document.body.style.overflow = "hidden";
+  setTimeout(() => { if (matchMedia("(pointer:fine)").matches) $("#fName").focus(); }, 50);
+}
+function closeForm() { $("#modal").classList.remove("on"); document.body.style.overflow = ""; $("#temp").innerHTML = ""; }
+$("#closeModal").onclick = closeForm;
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeForm(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (picking) stopPick(); else if ($("#modal").classList.contains("on")) closeForm(); else closePopup(); } });
+
+/* pick on map */
+let picking = false;
+$("#pickOnMap").onclick = () => { picking = true; $("#modal").classList.remove("on"); document.body.style.overflow = "";
+  $("#pickbar").classList.add("on"); $("#popup").classList.remove("on"); $("#mapbox").scrollIntoView({ behavior: "smooth", block: "center" }); };
+function stopPick(reopen = true) { picking = false; $("#pickbar").classList.remove("on"); if (reopen) { $("#modal").classList.add("on"); document.body.style.overflow = "hidden"; } }
+$("#pickCancel").onclick = () => stopPick();
+function closePopup() { if (!$("#popup").classList.contains("on")) return; $("#popup").classList.remove("on"); $("#mapmsg").style.display = ""; S.hl = null; render(); }
+$("#map").addEventListener("click", e => {
+  if (!picking) { if (!e.target.closest(".pin")) closePopup(); return; }
+  const svg = $("#map"), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const g = unproj(p.x, p.y); F.lat = +g.lat.toFixed(4); F.lon = +g.lon.toFixed(4);
+  const nc = nearestCity(g);
+  const label = nc.d < 7 ? nc.n : nc.n + " (okolí)";
+  $("#picked").textContent = "✓ " + label + (inCZ(p.x, p.y) ? "" : " (za hranicemi, i zahraniční fanoušci jsou vítáni!)");
+  CITY_SEL.value = nc.d < 7 ? nc.n : "";
+  F.cityLabel = nc.d < 7 ? nc.n : nc.n + " (okolí)";
+  drawTemp(); setTimeout(() => stopPick(), 380);
+});
+function drawTemp() { if (F.lat == null) return; const [x, y] = proj(F.lat, F.lon);
+  $("#temp").innerHTML = `<g transform="translate(${x} ${y}) scale(${ps()})"><g class="tempPin"><circle r="15" fill="#ffd23d" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14">📍</text></g></g>`; }
+
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("#fName").value.trim();
+  const raw = { email: $("#cEmail").value.trim(), phone: $("#cPhone").value.trim(), instagram: $("#cIg").value.trim(), linkedin: $("#cLi").value.trim() };
+  const err = (m, sel) => { $("#err").textContent = m;
+    const el = sel && document.querySelector(sel);
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("bad"); setTimeout(() => el.classList.remove("bad"), 2500); if (el.focus) el.focus({ preventScroll: true }); }
+    else $("#err").scrollIntoView({ behavior: "smooth", block: "center" });
+    return false; };
+  if (!name) return err("Jak ti máme říkat?", "#fName");
+  if (F.lat == null) return err("Vyber město, nebo ťukni do mapy tam, odkud vyrážíš.", "#fCity");
+  if (!Object.values(raw).some(Boolean)) return err("Vyplň aspoň jeden kontakt, jinak se s tebou nikdo nespojí.", "#cEmail");
+  const contacts = cleanContacts({ contacts: raw });
+  if (raw.email && !contacts.email) return err("E-mail nevypadá správně.", "#cEmail");
+  if (raw.phone && contacts.phone.replace(/\D/g,"").length < 9) return err("Telefon nevypadá správně.", "#cPhone");
+  if (raw.instagram && !contacts.instagram) return err("Instagram zadej jako @uzivatel (bez mezer).", "#cIg");
+  if (raw.linkedin && !contacts.linkedin) return err("LinkedIn zadej jako odkaz na profil.", "#cLi");
+  if (!$("#fConsent").checked) return err("Potvrď prosím souhlas s pravidly a se zobrazením kontaktu.", "#fConsent");
+  const city = CITY_SEL.value || F.cityLabel || $("#picked").textContent.replace(/^✓\s*/, "").replace(/\s*\(.*$/, "");
+  const data = { type: typeVal(), name, city, spot: $("#fSpot").value.trim(), lat: F.lat, lon: F.lon,
+    date: $("#fDate").value, time: $("#fTime").value, seats: F.seats, contacts,
+    tags: [...document.querySelectorAll("#tagBox input:checked")].map(i => i.value),
+    ai: [...document.querySelectorAll("#aiBox input:checked")].map(i => i.value),
+    mood: (document.querySelector("#moodBox input:checked") || {}).value || "",
+    fuel: typeVal() === "driver" ? ((document.querySelector("#fuelChips input:checked") || {}).value || "") : "", note: $("#fNote").value.trim() };
+  const ok = await save(data);
+  if (ok) { closeForm(); toast(ok === "updated" ? "Uloženo ✔️" : data.type === "driver" ? "Jsi na mapě! Jarmil ti drží palce 🚗💨" : data.type === "passenger" ? "Jsi na mapě! Jarmil hledá řidiče 🤖" : "Sraz je na mapě! Jarmil už si balí míč ☕"); }
+});
+const ERR_TXT = {
+  "bad_input:name": ["Jméno je moc dlouhé nebo chybí.", "#fName"], "bad_input:city": ["Chybí místo odjezdu.", "#fCity"],
+  "bad_input:place": ["Vyber místo odjezdu v Česku nebo blízko hranic.", "#fCity"], "bad_input:date": ["Vyber datum mezi dneškem a 16. 12.", "#fDate"],
+  "bad_input:time": ["Čas zadej jako HH:MM.", "#fTime"], "bad_input:seats": ["Počet míst musí být 1 až 8.", null],
+  "bad_input:email": ["E-mail nevypadá správně.", "#cEmail"], "bad_input:phone": ["Telefon nevypadá správně.", "#cPhone"],
+  "bad_input:instagram": ["Instagram zadej jako @uzivatel.", "#cIg"], "bad_input:linkedin": ["LinkedIn zadej jako odkaz na profil.", "#cLi"],
+  "bad_input:contact": ["Vyplň aspoň jeden kontakt.", "#cEmail"],
+  "rate_limited": ["Z tohoto připojení už dnes přibylo hodně jízd. Zkus to zítra, nebo napiš provozovateli.", null],
+  "bot_suspected": ["Bylo to až moc rychlé 🤖 Zkus to prosím znovu za pár vteřin.", null],
+  "bad_token": ["Odkaz pro úpravu neplatí.", null], "full": ["Mapa je plná. Napiš prosím provozovateli.", null],
+  "closed": ["Summit už skončil, nové jízdy nepřidáváme.", null]
+};
+function showErr(code) {
+  const [m, sel] = ERR_TXT[code] || ["Něco se pokazilo. Zkontroluj připojení a zkus to znovu.", null];
+  $("#err").textContent = m;
+  const el = sel && document.querySelector(sel);
+  (el || $("#err")).scrollIntoView({ behavior: "smooth", block: "center" });
+  if (el) { el.classList.add("bad"); setTimeout(() => el.classList.remove("bad"), 2500); }
+}
+async function save(data) {
+  const btn = $("#form button[type=submit]"); btn.disabled = true; $("#err").textContent = "";
+  try {
+    if (F.editId) {
+      await rpc("update_ride", { p_id: F.editId, p_token: F.token || mineToken(F.editId), p: data });
+      S.contacts[F.editId] = data.contacts;
+      await loadRides(); return "updated";
+    }
+    const res = await rpc("create_ride", { p: data, p_hp: $("#fHp").value, p_ms: Date.now() - (F.openedAt || Date.now()) });
+    rememberMine(res.id, res.token);
+    S.contacts[res.id] = data.contacts;
+    await loadRides();
+    showDone(res.id, res.token, data.contacts.email);
+    return "created";
+  } catch (e) { showErr(e.code); return false; }
+  finally { btn.disabled = false; }
+}
+function showDone(id, token, email) {
+  const link = editLink(id, token);
+  $("#dLink").value = link;
+  const subject = encodeURIComponent("Můj odkaz na úpravu jízdy na Fantastic Future");
+  const body = encodeURIComponent("Tady je můj soukromý odkaz, přes který jízdu upravím nebo smažu:\n" + link);
+  $("#dMail").href = "mailto:" + encodeURIComponent(email || "") + "?subject=" + subject + "&body=" + body;
+  openModal("done");
+}
+$("#dCopy").onclick = () => { const v = $("#dLink").value;
+  (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast("Odkaz zkopírovaný. Ulož si ho 🔐"),
+    () => { $("#dLink").select(); toast("Označil jsem odkaz, zkopíruj si ho ručně."); }); };
+$("#delMine").onclick = async () => {
+  const b = $("#delMine");
+  if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Opravdu smazat? Klikni znovu"; setTimeout(() => { b.dataset.armed = ""; b.textContent = "Smazat můj záznam"; }, 4000); return; }
+  b.dataset.armed = "";
+  try { await rpc("remove_ride", { p_id: F.editId, p_token: F.token || mineToken(F.editId) }); }
+  catch (e) { toast(e.code === "bad_token" ? "Odkaz pro úpravu neplatí." : "Smazání se nepovedlo, zkus to znovu."); return; }
+  forgetMine(F.editId); delete S.contacts[F.editId]; closeForm(); await loadRides(); toast("Záznam smazán. Díky, že jsi dal vědět! 👋");
+};
+
+/* ---------- legal, reports, moderation ---------- */
+$("#opName").textContent = OPERATOR;
+function openModal(id) { $("#" + id).classList.add("on"); document.body.style.overflow = "hidden"; }
+function closeModal(id) { $("#" + id).classList.remove("on"); if (!document.querySelector(".modal.on")) document.body.style.overflow = ""; }
+["legal", "report", "howcalc", "done", "guide"].forEach(id => $("#" + id).addEventListener("click", e => { if (e.target.id === id) closeModal(id); }));
+let repTarget = null, repReason = null;
+function openReport(id) {
+  const r = all().find(x => x.id === id); if (!r) return;
+  repTarget = id; repReason = null; $("#rNote").value = ""; $("#rErr").textContent = "";
+  document.querySelectorAll("#reasons .chip").forEach(c => c.classList.remove("on"));
+  $("#rWho").textContent = `Záznam „${r.name}“ (${r.city}). Nahlášení uvidí jen provozovatel.`;
+  openModal("report");
+}
+$("#reasons").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return;
+  document.querySelectorAll("#reasons .chip").forEach(x => x.classList.toggle("on", x === c)); repReason = c.dataset.r; });
+$("#rSend").onclick = async () => {
+  if (!repReason) { $("#rErr").textContent = "Vyber důvod."; return; }
+  try { await rpc("report_ride", { p_id: repTarget, p_reason: repReason, p_note: $("#rNote").value.trim().slice(0, 300) });
+    closeModal("report"); toast("Díky, provozovatel se na to podívá. 🛡️"); }
+  catch (e) { $("#rErr").textContent = e.code === "rate_limited" ? "Dnes už jsi nahlásil hodně záznamů. Napiš prosím provozovateli: " + OPERATOR : "Nepovedlo se odeslat. Zkus to znovu."; }
+};
+async function modDelete() {}
+
+/* ---------- live data ---------- */
+function setMode(m) {
+  const t = { connecting: "Načítám mapu…", live: "🟢 Živá mapa: tvou jízdu uvidí každý, kdo stránku otevře.",
+    error: "⚠️ Mapu se teď nepodařilo načíst. Zkus obnovit stránku." };
+  $("#mode").textContent = t[m] || ""; }
+async function loadRides() {
+  try { const rows = await rpc("list_rides", {}); S.rides = Array.isArray(rows) ? rows : []; S.loaded = true; setMode("live"); }
+  catch { setMode("error"); }
+  render();
+}
+async function handleHash() {
+  const m = location.hash.match(/^#upravit=([0-9a-f-]{36})\.([0-9a-f]{48})$/);
+  if (!m) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  rememberMine(m[1], m[2]);
+  await openEdit(m[1], m[2]);
+}
+setMode("connecting");
+applyVB();
+render();
+loadRides().then(handleHash);
+addEventListener("hashchange", handleHash);
+setInterval(() => { if (document.visibilityState === "visible" && !document.querySelector(".modal.on")) loadRides(); }, 60000);
+})();
+</script>
+</body>
 </html>
