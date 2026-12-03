@@ -216,6 +216,7 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 .aisel{display:flex;gap:8px}
 .aisel select{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;min-height:40px;max-width:100%}
 .opt{font-size:12px;color:var(--muted);font-weight:400}
+.notehint{font-size:12.5px;margin:6px 0 0;line-height:1.45}
 .guidelink{display:block;margin-top:14px;font-size:14px}
 .steps{margin:6px 0 12px;padding-left:22px;display:grid;gap:10px;line-height:1.5}
 .steps b{color:var(--text)}
@@ -499,6 +500,11 @@ html.seg-v .mapbox{max-height:var(--segtop)}
       </div>
     </div>
 
+    <div class="f" id="notifyBox"><label for="fNotify">📩 Kam ti pošleme soukromý odkaz na úpravu <span class="opt">(povinné, nezobrazí se)</span></label>
+      <input id="fNotify" type="email" inputmode="email" maxlength="80" placeholder="tvuj@email.cz" autocomplete="email">
+      <p class="sub notehint">Hned po uložení ti sem přijde odkaz, přes který jízdu kdykoli upravíš nebo smažeš. E-mail nikde neukazujeme a po summitu ho smažeme.</p>
+    </div>
+
     <details class="more" id="moreBox"><summary>✨ Něco o tobě: témata, AI tým a nálada <span class="opt">(nepovinné, 10 vteřin)</span></summary>
     <div class="f"><label>O čem se chceš cestou bavit</label>
       <div class="tags" id="tagBox"></div>
@@ -538,7 +544,8 @@ html.seg-v .mapbox{max-height:var(--segtop)}
     <h3>Osobní údaje</h3>
     <ul>
       <li><b>Kdo je spravuje:</b> <span id="opName"></span>.</li>
-      <li><b>Jaké:</b> jméno nebo přezdívka, místo a čas odjezdu, počet míst, kontakty, které sám vyplníš (e-mail, telefon, Instagram, LinkedIn), témata a vzkaz.</li>
+      <li><b>Jaké:</b> jméno nebo přezdívka, místo a čas odjezdu, počet míst, kontakty, které sám vyplníš (e-mail, telefon, Instagram, LinkedIn), témata a vzkaz. Zvlášť e-mail, kam ti pošleme odkaz na úpravu.</li>
+      <li><b>E-mail pro odkaz:</b> použijeme ho jen k odeslání e-mailu s tvým soukromým odkazem. Odchází z Gmailu provozovatele (Google), nikde se nezobrazuje a smažeme ho spolu se záznamem, nejpozději 31. 12. 2026.</li>
       <li><b>Proč a na jakém základě:</b> abys mohl domluvit spolujízdu nebo setkání. Na základě tvého souhlasu, který můžeš kdykoli odvolat smazáním záznamu.</li>
       <li><b>Kdo je uvidí:</b> každý, kdo si tuhle stránku otevře. Vyplň proto jen kontakty, které chceš zveřejnit.</li>
       <li><b>Kde jsou uložené:</b> v databázi Supabase v EU (Frankfurt). Stránku hostuje GitHub Pages (GitHub Inc., USA), který při návštěvě vidí tvou IP adresu jako každý web. Kontakty se nezobrazují v přehledu, načtou se až po kliknutí na „Chci se svézt“ a podobná tlačítka.</li>
@@ -599,7 +606,7 @@ html.seg-v .mapbox{max-height:var(--segtop)}
       <li><b>Řekni, odkud a kdy.</b> Vyber město ze seznamu, nebo ťukni přímo do mapy. Přidej datum, čas a kolik lidí vezmeš nebo kolik vás jede.</li>
       <li><b>Dej aspoň jeden kontakt.</b> E-mail, telefon, Instagram nebo LinkedIn. V přehledu se nezobrazí, ukáže se až tomu, kdo klikne „Chci se svézt“.</li>
       <li><b>Volitelně přidej něco o sobě.</b> AI tým, náladu, témata, která tě baví. Podle nich ti ukážeme, s kým si cestou nejvíc pokecáš.</li>
-      <li><b>Ulož si soukromý odkaz.</b> Po uložení dostaneš odkaz, přes který jízdu kdykoli upravíš nebo smažeš. Ulož si ho, nikomu ho neposílej. V tomhle prohlížeči ti funguje i tlačítko „✏️ Můj záznam“.</li>
+      <li><b>Odkaz ti přijde e-mailem.</b> Po uložení ti na e-mail přijde soukromý odkaz, přes který jízdu kdykoli upravíš nebo smažeš. Nikomu ho neposílej. V tomhle prohlížeči ti funguje i tlačítko „✏️ Můj záznam“.</li>
       <li><b>Domluv se napřímo.</b> Najdi jízdu na mapě nebo v seznamu, klikni „Chci se svézt“, „Svezu tě“ nebo „Přidám se“ a ozvi se přes kontakt. Detaily (místo vyzvednutí, benzín, playlist) si domluvíte spolu.</li>
       <li><b>Po summitu vše zmizí.</b> Od 17. 12. jízdy skryjeme a data smažeme nejpozději 31. 12. 2026.</li>
     </ol>
@@ -611,7 +618,7 @@ html.seg-v .mapbox{max-height:var(--segtop)}
 <div class="modal" id="done" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="sheet">
     <div class="shead"><h2 id="dTitle">Jsi na mapě! 🎉</h2><button type="button" class="close" data-closemodal="done" aria-label="Zavřít">✕</button></div>
-    <p class="sub">Tohle je tvůj <b>soukromý odkaz</b>. Přes něj svou jízdu kdykoli upravíš nebo smažeš, třeba i z mobilu. Ulož si ho a nikomu ho neposílej.</p>
+    <p class="sub" id="dInfo"></p>
     <div class="linkbox"><input id="dLink" readonly aria-label="Soukromý odkaz pro úpravu"><button type="button" class="btn p sm" id="dCopy">📋 Kopírovat</button></div>
     <a class="btn s sm" id="dMail" href="#" target="_blank" rel="noopener" style="text-decoration:none">✉️ Poslat si odkaz e-mailem</a>
     <p class="sub" style="margin-top:12px;font-size:13px">V tomhle prohlížeči si tvou jízdu pamatujeme i bez odkazu: stačí tlačítko „✏️ Můj záznam“ nahoře.</p>
@@ -1142,6 +1149,7 @@ function openForm(type, m, token) {
   }
   $("#fTitle").textContent = m ? "Upravit můj záznam" : "Přidej se na mapu";
   $("#delMine").style.display = m ? "inline-flex" : "none";
+  $("#notifyBox").style.display = m ? "none" : "";
   setSeats(F.seats); syncType(); $("#err").textContent = "";
   $("#modal").classList.add("on"); document.body.style.overflow = "hidden";
   setTimeout(() => { if (matchMedia("(pointer:fine)").matches) $("#fName").focus(); }, 50);
@@ -1173,6 +1181,7 @@ $("#map").addEventListener("click", e => {
 function drawTemp() { if (F.lat == null) return; const [x, y] = proj(F.lat, F.lon);
   $("#temp").innerHTML = `<g transform="translate(${x} ${y}) scale(${ps()})"><g class="tempPin"><circle r="15" fill="#ffd23d" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14">📍</text></g></g>`; }
 
+$("#cEmail").addEventListener("change", () => { const n = $("#fNotify"); if (!n.value.trim()) n.value = $("#cEmail").value.trim(); });
 $("#form").addEventListener("submit", async e => {
   e.preventDefault();
   const name = $("#fName").value.trim();
@@ -1190,6 +1199,8 @@ $("#form").addEventListener("submit", async e => {
   if (raw.phone && contacts.phone.replace(/\D/g,"").length < 9) return err("Telefon nevypadá správně.", "#cPhone");
   if (raw.instagram && !contacts.instagram) return err("Instagram zadej jako @uzivatel (bez mezer).", "#cIg");
   if (raw.linkedin && !contacts.linkedin) return err("LinkedIn zadej jako odkaz na profil.", "#cLi");
+  const notify = $("#fNotify").value.trim();
+  if (!F.editId && (!notify || notify.length > 80 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(notify))) return err("Vyplň e-mail, kam ti pošleme odkaz na úpravu.", "#fNotify");
   if (!$("#fConsent").checked) return err("Potvrď prosím souhlas s pravidly a se zobrazením kontaktu.", "#fConsent");
   const city = CITY_SEL.value || F.cityLabel || $("#picked").textContent.replace(/^✓\s*/, "").replace(/\s*\(.*$/, "");
   const data = { type: typeVal(), name, city, spot: $("#fSpot").value.trim(), lat: F.lat, lon: F.lon,
@@ -1198,6 +1209,7 @@ $("#form").addEventListener("submit", async e => {
     ai: [...document.querySelectorAll("#aiBox input:checked")].map(i => i.value),
     mood: (document.querySelector("#moodBox input:checked") || {}).value || "",
     fuel: typeVal() === "driver" ? ((document.querySelector("#fuelChips input:checked") || {}).value || "") : "", note: $("#fNote").value.trim() };
+  if (!F.editId) data.notify_email = notify;
   const ok = await save(data);
   if (ok) { closeForm(); toast(ok === "updated" ? "Uloženo ✔️" : data.type === "driver" ? "Jsi na mapě! Jarmil ti drží palce 🚗💨" : data.type === "passenger" ? "Jsi na mapě! Jarmil hledá řidiče 🤖" : "Sraz je na mapě! Jarmil už si balí míč ☕"); }
 });
@@ -1208,6 +1220,7 @@ const ERR_TXT = {
   "bad_input:email": ["E-mail nevypadá správně.", "#cEmail"], "bad_input:phone": ["Telefon nevypadá správně.", "#cPhone"],
   "bad_input:instagram": ["Instagram zadej jako @uzivatel.", "#cIg"], "bad_input:linkedin": ["LinkedIn zadej jako odkaz na profil.", "#cLi"],
   "bad_input:contact": ["Vyplň aspoň jeden kontakt.", "#cEmail"],
+  "bad_input:notify_email": ["Vyplň e-mail, kam ti pošleme odkaz na úpravu.", "#fNotify"],
   "rate_limited": ["Z tohoto připojení už dnes přibylo hodně jízd. Zkus to zítra, nebo napiš provozovateli.", null],
   "bot_suspected": ["Bylo to až moc rychlé 🤖 Zkus to prosím znovu za pár vteřin.", null],
   "bad_token": ["Odkaz pro úpravu neplatí.", null], "full": ["Mapa je plná. Napiš prosím provozovateli.", null],
@@ -1232,14 +1245,18 @@ async function save(data) {
     rememberMine(res.id, res.token);
     S.contacts[res.id] = data.contacts;
     await loadRides();
-    showDone(res.id, res.token, data.contacts.email);
+    showDone(res.id, res.token, data.notify_email, res.mailed);
     return "created";
   } catch (e) { showErr(e.code); return false; }
   finally { btn.disabled = false; }
 }
-function showDone(id, token, email) {
+function showDone(id, token, email, mailed) {
   const link = editLink(id, token);
   $("#dLink").value = link;
+  $("#dInfo").innerHTML = mailed
+    ? `📩 Na <b>${esc(email)}</b> ti právě letí e-mail se <b>soukromým odkazem</b>. Přes něj jízdu kdykoli upravíš nebo smažeš. Když nepřijde do pár minut, mrkni do spamu. Pro jistotu ho máš i tady:`
+    : `Tohle je tvůj <b>soukromý odkaz</b>. Přes něj svou jízdu kdykoli upravíš nebo smažeš, třeba i z mobilu. Ulož si ho a nikomu ho neposílej.`;
+  $("#dMail").style.display = mailed ? "none" : "";
   const subject = encodeURIComponent("Můj odkaz na úpravu jízdy na Fantastic Future");
   const body = encodeURIComponent("Tady je můj soukromý odkaz, přes který jízdu upravím nebo smažu:\n" + link);
   $("#dMail").href = "mailto:" + encodeURIComponent(email || "") + "?subject=" + subject + "&body=" + body;
