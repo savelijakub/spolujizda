@@ -510,7 +510,7 @@ html.seg-v .mapbox{max-height:var(--segtop)}
 
     <div class="f" id="notifyBox"><label for="fNotify">📩 Kam ti pošleme soukromý odkaz na úpravu <span class="opt">(povinné, nezobrazí se)</span></label>
       <input id="fNotify" type="email" inputmode="email" maxlength="80" placeholder="tvuj@email.cz" autocomplete="email">
-      <p class="sub notehint">Hned po uložení ti sem přijde odkaz, přes který jízdu kdykoli upravíš nebo smažeš. E-mail nikde neukazujeme a po summitu ho smažeme.</p>
+      <p class="sub notehint">Hned po uložení ti sem přijde odkaz, přes který jízdu kdykoli upravíš nebo smažeš. Ukážeme ti ho i na obrazovce, tak si ho pro jistotu ulož. E-mail nikde neukazujeme a po summitu ho smažeme.</p>
     </div>
 
     <details class="more" id="moreBox"><summary>✨ Něco o tobě: témata, AI tým a nálada <span class="opt">(nepovinné, 10 vteřin)</span></summary>
@@ -1253,18 +1253,22 @@ async function save(data) {
     rememberMine(res.id, res.token);
     S.contacts[res.id] = data.contacts;
     await loadRides();
-    showDone(res.id, res.token, data.notify_email, res.mailed);
+    showDone(res.id, res.token, data.notify_email, res.mailed, res.mail);
     return "created";
   } catch (e) { showErr(e.code); return false; }
   finally { btn.disabled = false; }
 }
-function showDone(id, token, email, mailed) {
+function showDone(id, token, email, mailed, mail) {
   const link = editLink(id, token);
   $("#dLink").value = link;
-  $("#dInfo").innerHTML = mailed
+  $("#dInfo").innerHTML = mail === "limit"
+    ? `⚠️ Dnes už odešlo hodně e-mailů, takže ten tvůj by <b>nemusel dorazit</b>. Tohle je tvůj <b>soukromý odkaz</b>, přes který jízdu upravíš nebo smažeš. <b>Ulož si ho hned teď</b>: zkopíruj ho nebo si ho pošli tlačítkem níž.`
+    : mailed && mail === "busy"
+    ? `📩 Na <b>${esc(email)}</b> ti posíláme e-mail se <b>soukromým odkazem</b>. Dnes je tu ale nával, takže může dorazit <b>i později</b>. Odkaz si proto raději ulož hned:`
+    : mailed
     ? `📩 Na <b>${esc(email)}</b> ti právě letí e-mail se <b>soukromým odkazem</b>. Přes něj jízdu kdykoli upravíš nebo smažeš. Když nepřijde do pár minut, mrkni do spamu. Pro jistotu ho máš i tady:`
     : `Tohle je tvůj <b>soukromý odkaz</b>. Přes něj svou jízdu kdykoli upravíš nebo smažeš, třeba i z mobilu. Ulož si ho a nikomu ho neposílej.`;
-  $("#dMail").style.display = mailed ? "none" : "";
+  $("#dMail").style.display = mailed && mail !== "busy" ? "none" : "";
   const subject = encodeURIComponent("Můj odkaz na úpravu jízdy na Fantastic Future");
   const body = encodeURIComponent("Tady je můj soukromý odkaz, přes který jízdu upravím nebo smažu:\n" + link);
   $("#dMail").href = "mailto:" + encodeURIComponent(email || "") + "?subject=" + subject + "&body=" + body;
